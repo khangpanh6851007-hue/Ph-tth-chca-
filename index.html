@@ -3,60 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tu Tập Phước Đức - Tây Phương Cực Lạc</title>
+    <title>Sổ Tích Phước Cực Lạc & Shop Phép Phật</title>
     <style>
         :root {
-            --primary: #d4af37;
-            --bg: #0d0a12;
-            --card-bg: #1a1528;
-            --text: #ffffff;
-            --danger: #ff4d4d;
-            --success: #2ecc71;
+            --primary-gold: #ffd700;
+            --bg-dark: #120a00;
+            --card-bg: #231400;
+            --good-color: #2ece75;
+            --bad-color: #e74c3c;
+            --shop-color: #e67e22;
         }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: #fff;
             margin: 0;
-            padding: 15px;
-            box-sizing: border-box;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
         }
 
         .container {
             max-width: 600px;
-            margin: 0 auto;
-        }
-
-        h1, h2 {
-            text-align: center;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        /* Thống kê */
-        .stats-card {
-            background: var(--card-bg);
-            border: 2px solid var(--primary);
-            border-radius: 12px;
+            width: 100%;
+            background: linear-gradient(180deg, #2a1800 0%, #120a00 100%);
+            border: 2px solid var(--primary-gold);
+            border-radius: 15px;
             padding: 15px;
-            margin-bottom: 20px;
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            box-sizing: border-box;
         }
 
-        .stat-item {
+        h1 {
+            text-align: center;
+            color: var(--primary-gold);
+            font-size: 1.4em;
+            margin-top: 5px;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--primary-gold);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stat-box {
             margin: 8px 0;
-            font-size: 15px;
+            font-size: 0.95em;
         }
 
         .stat-value {
             font-weight: bold;
-            color: var(--primary);
+            color: var(--primary-gold);
             word-break: break-all;
+            font-size: 0.9em;
         }
 
-        /* Tabs Navigation */
-        .nav-tabs {
+        /* Tab Controls */
+        .tab-buttons {
             display: flex;
             gap: 5px;
             margin-bottom: 15px;
@@ -65,21 +73,21 @@
         .tab-btn {
             flex: 1;
             padding: 10px 5px;
-            background: var(--card-bg);
-            color: var(--text);
-            border: 1px solid #333;
+            border: 1px solid var(--primary-gold);
+            background: rgba(255,215,0,0.1);
+            color: var(--primary-gold);
+            font-weight: bold;
+            font-size: 0.85em;
             border-radius: 8px;
             cursor: pointer;
-            font-weight: bold;
-            font-size: 13px;
         }
 
         .tab-btn.active {
-            background: var(--primary);
+            background: var(--primary-gold);
             color: #000;
         }
 
-        /* Danh Sách Task & Shop */
+        /* Content Sections */
         .tab-content {
             display: none;
         }
@@ -88,298 +96,272 @@
             display: block;
         }
 
-        .item-card {
-            background: var(--card-bg);
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 10px;
+        .item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border: 1px solid #333;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #fff;
         }
+
+        .item.good-item { border-left-color: var(--good-color); }
+        .item.bad-item { border-left-color: var(--bad-color); }
+        .item.shop-item { border-left-color: var(--shop-color); }
 
         .item-info {
             flex-grow: 1;
             padding-right: 10px;
         }
 
-        .item-title {
+        .item-name {
+            font-size: 0.9em;
             font-weight: bold;
-            font-size: 14px;
-            margin-bottom: 4px;
+            display: block;
         }
 
         .item-sub {
-            font-size: 12px;
-            color: #aaa;
+            font-size: 0.75em;
+            color: #ccc;
+            word-break: break-all;
         }
 
-        /* Nút Bấm */
-        .btn {
-            padding: 8px 12px;
+        button.action-btn {
             border: none;
+            padding: 8px 12px;
             border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-good { background-color: var(--good-color); color: #000; }
+        .btn-bad { background-color: var(--bad-color); color: #fff; }
+        .btn-shop { background-color: var(--shop-color); color: #fff; }
+
+        .btn-reset {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--bad-color);
+            color: var(--bad-color);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 20px;
             cursor: pointer;
             font-weight: bold;
-            font-size: 12px;
         }
 
-        .btn-good { background: var(--success); color: white; }
-        .btn-bad { background: var(--danger); color: white; }
-        .btn-buy { background: var(--primary); color: black; }
-        .btn-reset { 
-            background: #444; 
-            color: #ff6b6b; 
-            width: 100%; 
-            padding: 12px; 
-            margin-top: 20px; 
-            border: 1px solid var(--danger);
-        }
+        button:active { transform: scale(0.95); }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>🪷 TÂY PHƯƠNG CỰC LẠC 🪷</h1>
+    <h1>🪷 TÍCH PHƯỚC CỰC LẠC 🪷</h1>
 
-    <!-- Khung Hiển Thị Bảng Điểm -->
-    <div class="stats-card">
-        <div class="stat-item">
-            Ống Phước Đức: <br>
-            <span class="stat-value" id="phuoc-duc">0</span> / <span style="font-size: 10px; color:#888;">10³⁶</span>
+    <!-- Bảng thông số -->
+    <div class="dashboard">
+        <div class="stat-box">
+            🏺 <strong>Ống Phước Đức:</strong><br>
+            <span id="phuoc-val" class="stat-value">0</span> / <br>
+            <span id="max-phuoc-val" class="stat-value" style="color: #aaa;">10.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000</span>
         </div>
-        <div class="stat-item">
-            Phép Phật Sở Hữu: <span class="stat-value" id="phep-phat">0</span>
+        <hr style="border-color: rgba(255,215,0,0.2)">
+        <div class="stat-box">
+            ✨ <strong>Phép Phật Cõi Tây Phương (1.000 Phước = 1 Phép):</strong><br>
+            <span id="phep-val" class="stat-value">0</span>
+        </div>
+        <div class="stat-box" style="margin-top:5px; color: #ffd700;">
+            🛍️ <strong>Phép Phật Đã Mua Trong Shop:</strong> <span id="owned-phep" style="font-weight:bold;">0</span>
         </div>
     </div>
 
-    <!-- Thanh Chuyển Tab -->
-    <div class="nav-tabs">
-        <button class="tab-btn active" onclick="openTab('thien')">Việc Thiện</button>
-        <button class="tab-btn" onclick="openTab('ac')">Trừ Việc Ác</button>
-        <button class="tab-btn" onclick="openTab('bao-vat')">Shop Báu Vật</button>
-        <button class="tab-btn" onclick="openTab('phep-thuat')">Shop Phép Phật</button>
+    <!-- Thanh chuyển Tab -->
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="switchTab('good-tab', this)">20 Việc Thiện</button>
+        <button class="tab-btn" onclick="switchTab('bad-tab', this)">20 Việc Ác</button>
+        <button class="tab-btn" onclick="switchTab('shop-tab', this)">Shop Phép Phật</button>
     </div>
 
-    <!-- TAB 1: 10 VIỆC THIỆN -->
-    <div id="tab-thien" class="tab-content active"></div>
+    <!-- Tab 20 Việc Thiện -->
+    <div id="good-tab" class="tab-content active"></div>
 
-    <!-- TAB 2: 10 VIỆC ÁC -->
-    <div id="tab-ac" class="tab-content"></div>
+    <!-- Tab 20 Việc Ác -->
+    <div id="bad-tab" class="tab-content"></div>
 
-    <!-- TAB 3: SHOP BÁU VẬT -->
-    <div id="tab-bao-vat" class="tab-content"></div>
+    <!-- Tab Shop Phép Phật -->
+    <div id="shop-tab" class="tab-content"></div>
 
-    <!-- TAB 4: SHOP PHÉP PHẬT -->
-    <div id="tab-phep-thuat" class="tab-content"></div>
-
-    <!-- NÚT RESET -->
-    <button class="btn btn-reset" onclick="resetData()">🔄 RESET LẠI TỪ ĐẦU</button>
+    <!-- Nút Reset -->
+    <button class="btn-reset" onclick="resetData()">🔄 Reset Lại Ban Đầu</button>
 </div>
 
 <script>
-    // Max Ống Phước Đức: 10^36
-    const MAX_PHUOC = BigInt("1000000000000000000000000000000000000");
+    // Điểm tối đa: 10.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000 (10^43)
+    const MAX_PHUOC = BigInt("10000000000000000000000000000000000000000000");
+    let phuocDuc = 0n;
+    let ownedPhep = 0n;
 
-    // Dữ liệu ban đầu
-    let state = {
-        phuocDuc: 0n,
-        phepPhat: 0
-    };
-
-    // 10 Việc Thiện (Nhận phước từ thấp đến cao)
-    const viecThien = [
-        { name: "1. Vứt rác đúng nơi quy định", phuoc: 100n },
-        { name: "2. Nối lời hòa nhã với mọi người", phuoc: 500n },
-        { name: "3. Nhường ghế cho người già/trẻ em", phuoc: 2000n },
-        { name: "4. Cúng cầy, giúp đỡ người nghèo", phuoc: 10000n },
-        { name: "5. Phóng sinh chim, cá, động vật", phuoc: 50000n },
-        { name: "6. Hiếu thảo, phụng dưỡng bố mẹ", phuoc: 200000n },
-        { name: "7. Hiến máu cứu người", phuoc: 1000000n },
-        { name: "8. Xây cầu, làm đường cho dân", phuoc: 10000000n },
-        { name: "9. Ấn tạc Kinh sách, truyền bá điều thiện", phuoc: 100000000n },
-        { name: "10. Phát tâm Đại Bồ Đề, độ hóa chúng sinh", phuoc: 1000000000n }
+    // Danh sách 20 Việc Thiện
+    const thienList = [
+        { name: "1. Phóng sinh cứu mạng chúng sinh", point: 1000n },
+        { name: "2. Bố thí cơm cưu mang người nghèo", point: 2000n },
+        { name: "3. Cúng xường xây chùa, đúc chuông", point: 5000n },
+        { name: "4. Ấn tạc Kinh sách chánh pháp", point: 10000n },
+        { name: "5. Hiếu kính, phụng dưỡng cha mẹ", point: 50000n },
+        { name: "6. Tụng kinh Niệm Phật mỗi ngày", point: 100000n },
+        { name: "7. Giúp đỡ người già yếu cô đơn", point: 500000n },
+        { name: "8. Trồng cây, bảo vệ môi trường", point: 1000000n },
+        { name: "9. Hiến máu, hiến tạng cứu người", point: 5000000n },
+        { name: "10. Nhường bước, nhẫn hại kiềm chế giận", point: 10000000n },
+        { name: "11. Nói lời ôn hòa, an ủi người buồn", point: 50000000n },
+        { name: "12. Khuyên người làm lành tránh ác", point: 100000000n },
+        { name: "13. Tha thứ lỗi lầm cho kẻ hại mình", point: 500000000n },
+        { name: "14. Giúp trẻ em nghèo được đến trường", point: 1000000000n },
+        { name: "15. Xây cầu, làm đường cho dân nghèo", point: 5000000000n },
+        { name: "16. Chăm sóc bệnh nhân không người thân", point: 10000000000n },
+        { name: "17. Không sát sinh, giữ tâm từ bi", point: 50000000000n },
+        { name: "18. Cung kính bậc hiền triết, Bồ Tát", point: 100000000000n },
+        { name: "19. Hồi hướng công đức cho chúng sinh", point: 500000000000n },
+        { name: "20. Phát tâm Bồ Đề, nguyện về Cực Lạc", point: 1000000000000n }
     ];
 
-    // 10 Việc Ác (Trừ phước từ thấp đến cao)
-    const viecAc = [
-        { name: "1. Nói dối, nói lời cay nghiệt", phuoc: 200n },
-        { name: "2. Xả rác bừa bãi, làm bẩn môi trường", phuoc: 800n },
-        { name: "3. Tham lam, lấy đồ không phải của mình", phuoc: 5000n },
-        { name: "4. Bất hiếu với cha mẹ", phuoc: 30000n },
-        { name: "5. Lãng phí thức ăn, của cải", phuoc: 100000n },
-        { name: "6. Đánh đập, hành hạ động vật", phuoc: 500000n },
-        { name: "7. Gian dối, lừa gạt tích tài sản", phuoc: 5000000n },
-        { name: "8. Hại người, chia rẽ tình cảm người khác", phuoc: 50000000n },
-        { name: "9. Hủy hoại của công, phá chùa chiền", phuoc: 500000000n },
-        { name: "10. Sát sinh, hại mạng sống", phuoc: 5000000000n }
+    // Danh sách 20 Việc Ác
+    const acList = [
+        { name: "1. Sát sinh, giết hại vật", point: 1000n },
+        { name: "2. Trộm cắp, lấy đồ không hỏi", point: 2000n },
+        { name: "3. Nói dối, lừa gạt người khác", point: 5000n },
+        { name: "4. Bất hiếu, mắng chửi cha mẹ", point: 10000n },
+        { name: "5. Nói lời thô ác, chửi rủa", point: 50000n },
+        { name: "6. Tham lam, chiếm đoạt của công", point: 100000n },
+        { name: "7. Ghen tị, đố kỵ với thành công", point: 500000n },
+        { name: "8. Kiêu ngạo, coi thường người khác", point: 1000000n },
+        { name: "9. Uống rượu say sưa, cờ bạc", point: 5000000n },
+        { name: "10. Hãm hại, vu khống người lành", point: 10000000n },
+        { name: "11. Chia rẽ tình cảm gia đình người", point: 50000000n },
+        { name: "12. Hủy hoại của công, phá thiên nhiên", point: 100000000n },
+        { name: "13. Lãng phí thực phẩm, nước sạch", point: 500000000n },
+        { name: "14. Bất kính với bậc Thầy, Thánh hiền", point: 1000000000n },
+        { name: "15. Húc hủi, xua đuổi người ăn xin", point: 5000000000n },
+        { name: "16. Tra tấn, làm đau đớn động vật", point: 10000000000n },
+        { name: "17. Giận dữ, cầu cho người khác gặp họa", point: 50000000000n },
+        { name: "18. Mê tín dị đoan, phỉ báng chánh pháp", point: 100000000000n },
+        { name: "19. Ép buộc người khác làm việc ác", point: 500000000000n },
+        { name: "20. Cố ý phá hoại sự sống chúng sinh", point: 1000000000000n }
     ];
 
-    // Shop 10 Báu Vật Tây Phương (Giá từ thấp đến cao)
-    const shopBauVat = [
-        { name: "1. Tảo Cát Lợi Càn", price: 10000n },
-        { name: "2. Hoa Sen Vàng Cực Lạc", price: 50000n },
-        { name: "3. Chuỗi Hạt Bồ Đề Tâm", price: 200000n },
-        { name: "4. Bình Cam Lộ Bồ Tát", price: 1000000n },
-        { name: "5. Áo Cà Sa Kim Cang", price: 5000000n },
-        { name: "6. Tháp Xá Lợi Phật", price: 20000000n },
-        { name: "7. Đài Sen Kim Cương", price: 100000000n },
-        { name: "8. Cây Bát Bảo Như Ý", price: 500000000n },
-        { name: "9. Ao Thất Bảo Cực Lạc", price: 2000000000n },
-        { name: "10. Quang Minh Đại Chân Lý", price: 10000000000n }
+    // Danh sách 20 Phép Phật trong Shop (Sắp xếp giá từ thấp đến cao)
+    const shopList = [
+        { name: "1. Bùa An Lành", price: 1000n, phep: 1n },
+        { name: "2. Chú Tiêu Tai", price: 5000n, phep: 5n },
+        { name: "3. Tĩnh Tâm Phù", price: 10000n, phep: 10n },
+        { name: "4. Hóa Giải Oán Thù", price: 50000n, phep: 50n },
+        { name: "5. Khai Mở Trí Tuệ", price: 100000n, phep: 100n },
+        { name: "6. Bình An Khang Thái", price: 500000n, phep: 500n },
+        { name: "7. Phước Lộc Vô Biên", price: 1000000n, phep: 1000n },
+        { name: "8. Trường Thọ Phù", price: 5000000n, phep: 5000n },
+        { name: "9. Hộ Thân Kim Cang", price: 10000000n, phep: 10000n },
+        { name: "10. Diệt Trừ Ma Chướng", price: 50000000n, phep: 50000n },
+        { name: "11. Tránh Họa Bệnh Tật", price: 100000000n, phep: 100000n },
+        { name: "12. Gia Đạo Hòa Thuận", price: 500000000n, phep: 500000n },
+        { name: "13. Tăng Trưởng Công Đức", price: 1000000000n, phep: 1000000n },
+        { name: "14. Ánh Sáng Mật Tông", price: 5000000000n, phep: 5000000n },
+        { name: "15. Vô Lượng Quang Phù", price: 10000000000n, phep: 10000000n },
+        { name: "16. Bồ Đề Tâm Ấn", price: 50000000000n, phep: 50000000n },
+        { name: "17. Siêu Độ Gia Tiên", price: 100000000000n, phep: 100000000n },
+        { name: "18. Liên Hoa Đài Tây Phương", price: 500000000000n, phep: 500000000n },
+        { name: "19. Thần Thông Tự Tại", price: 1000000000000n, phep: 1000000000n },
+        { name: "20. Cực Lạc Thượng Phẩm Phù", price: 1000000000000000000000000n, phep: 1000000000000000000n }
     ];
-
-    // Shop 10 Phép Phật Tây Phương (Giá từ thấp đến cao)
-    const shopPhepPhat = [
-        { name: "1. Thanh Tịnh Tâm Phép", price: 10000n, phep: 1 },
-        { name: "2. Trừ Ma Khang Kh健 Phép", price: 50000n, phep: 2 },
-        { name: "3. Bồ Đề Thấu Thị", price: 250000n, phep: 5 },
-        { name: "4. Kim Cang Bất Hoại", price: 1000000n, phep: 10 },
-        { name: "5. Niệm Phật Tam Muội", price: 5000000n, phep: 25 },
-        { name: "6. Lục Thông Khai Mở", price: 25000000n, phep: 60 },
-        { name: "7. Bát Nhã Chân Chiếu", price: 100000000n, phep: 150 },
-        { name: "8. Vạn Pháp Quy Nhất", price: 500000000n, phep: 400 },
-        { name: "9. Biến Hóa Vạn Thần", price: 2000000000n, phep: 1000 },
-        { name: "10. Đại Từ Đại Bi Vô Lượng Phép", price: 10000000000n, phep: 5000 }
-    ];
-
-    // Khởi tạo LocalStorage
-    function loadData() {
-        const saved = localStorage.getItem('tuTapData');
-        if (saved) {
-            const parsed = JSON.parse(saved);
-            state.phuocDuc = BigInt(parsed.phuocDuc || "0");
-            state.phepPhat = parsed.phepPhat || 0;
-        }
-        updateUI();
-    }
-
-    function saveData() {
-        localStorage.setItem('tuTapData', JSON.stringify({
-            phuocDuc: state.phuocDuc.toString(),
-            phepPhat: state.phepPhat
-        }));
-        updateUI();
-    }
 
     // Cập nhật giao diện
     function updateUI() {
-        document.getElementById('phuoc-duc').innerText = state.phuocDuc.toLocaleString('vi-VN');
-        document.getElementById('phep-phat').innerText = state.phepPhat.toLocaleString('vi-VN');
+        document.getElementById('phuoc-val').innerText = phuocDuc.toLocaleString('vi-VN');
+        let phepPhat = phuocDuc / 1000n;
+        document.getElementById('phep-val').innerText = phepPhat.toLocaleString('vi-VN');
+        document.getElementById('owned-phep').innerText = ownedPhep.toLocaleString('vi-VN');
     }
 
-    // Render danh sách
-    function renderList() {
-        // Render Việc Thiện
-        document.getElementById('tab-thien').innerHTML = viecThien.map((item, index) => `
-            <div class="item-card">
-                <div class="item-info">
-                    <div class="item-title">${item.name}</div>
-                    <div class="item-sub">+${item.phuoc.toLocaleString('vi-VN')} Phước</div>
-                </div>
-                <button class="btn btn-good" onclick="doGood(${index})">Làm Việc Thiện</button>
-            </div>
-        `).join('');
-
-        // Render Việc Ác
-        document.getElementById('tab-ac').innerHTML = viecAc.map((item, index) => `
-            <div class="item-card">
-                <div class="item-info">
-                    <div class="item-title">${item.name}</div>
-                    <div class="item-sub">-${item.phuoc.toLocaleString('vi-VN')} Phước</div>
-                </div>
-                <button class="btn btn-bad" onclick="doBad(${index})">Trừ Phước</button>
-            </div>
-        `).join('');
-
-        // Render Shop Báu Vật
-        document.getElementById('tab-bao-vat').innerHTML = shopBauVat.map((item, index) => `
-            <div class="item-card">
-                <div class="item-info">
-                    <div class="item-title">${item.name}</div>
-                    <div class="item-sub">Giá: ${item.price.toLocaleString('vi-VN')} Phước</div>
-                </div>
-                <button class="btn btn-buy" onclick="buyTreasure(${index})">Thỉnh Báu Vật</button>
-            </div>
-        `).join('');
-
-        // Render Shop Phép Phật
-        document.getElementById('tab-phep-thuat').innerHTML = shopPhepPhat.map((item, index) => `
-            <div class="item-card">
-                <div class="item-info">
-                    <div class="item-title">${item.name}</div>
-                    <div class="item-sub">Giá: ${item.price.toLocaleString('vi-VN')} Phước (+${item.phep} Phép)</div>
-                </div>
-                <button class="btn btn-buy" onclick="buyMagic(${index})">Đổi Phép</button>
-            </div>
-        `).join('');
+    // Cộng/Trừ Phước
+    function changePhuoc(amount) {
+        phuocDuc += amount;
+        if (phuocDuc < 0n) phuocDuc = 0n;
+        if (phuocDuc > MAX_PHUOC) phuocDuc = MAX_PHUOC;
+        updateUI();
     }
 
-    // Logic nghiệp vụ
-    function doGood(index) {
-        const addedPhuoc = viecThien[index].phuoc;
-        state.phuocDuc += addedPhuoc;
-
-        // Quy đổi: Cứ 10.000 phước tự động đổi được 1 phép Phật
-        const phepDuoc = Number(addedPhuoc / 10000n);
-        if (phepDuoc > 0) {
-            state.phepPhat += phepDuoc;
-        }
-
-        if (state.phuocDuc > MAX_PHUOC) state.phuocDuc = MAX_PHUOC;
-        saveData();
-    }
-
-    function doBad(index) {
-        state.phuocDuc -= viecAc[index].phuoc;
-        if (state.phuocDuc < 0n) state.phuocDuc = 0n;
-        saveData();
-    }
-
-    function buyTreasure(index) {
-        const price = shopBauVat[index].price;
-        if (state.phuocDuc >= price) {
-            state.phuocDuc -= price;
-            alert(`Bạn đã thỉnh thành công: ${shopBauVat[index].name}!`);
-            saveData();
+    // Mua Phép Phật
+    function buyPhep(price, phepAmount) {
+        if (phuocDuc >= price) {
+            phuocDuc -= price;
+            ownedPhep += phepAmount;
+            updateUI();
+            alert("✨ Mua thành công! Bạn đã nhận " + phepAmount.toLocaleString('vi-VN') + " Phép Phật.");
         } else {
-            alert("Bạn chưa đủ Phước Đức để thỉnh Báu Vật này!");
-        }
-    }
-
-    function buyMagic(index) {
-        const item = shopPhepPhat[index];
-        if (state.phuocDuc >= item.price) {
-            state.phuocDuc -= item.price;
-            state.phepPhat += item.phep;
-            alert(`Bạn đã đổi thành công: ${item.name}!`);
-            saveData();
-        } else {
-            alert("Bạn chưa đủ Phước Đức để đổi Phép Phật này!");
-        }
-    }
-
-    function resetData() {
-        if (confirm("Bạn có chắc chắn muốn Xóa Hết Phước Đức & Phép Phật để bắt đầu lại?")) {
-            state.phuocDuc = 0n;
-            state.phepPhat = 0;
-            saveData();
+            alert("⚠️ Ống Phước Đức không đủ Phước để mua Phép Phật này!");
         }
     }
 
     // Chuyển Tab
-    function openTab(tabName) {
+    function switchTab(tabId, btn) {
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-
-        document.getElementById(`tab-${tabName}`).classList.add('active');
-        event.currentTarget.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
     }
 
-    // Chạy khi mở trang
-    renderList();
-    loadData();
+    // Reset dữ liệu
+    function resetData() {
+        if (confirm("Bạn có chắc chắn muốn reset lại Ống phước đức về 0?")) {
+            phuocDuc = 0n;
+            ownedPhep = 0n;
+            updateUI();
+        }
+    }
+
+    // Khởi tạo danh sách 20 Việc Thiện
+    const goodTab = document.getElementById('good-tab');
+    thienList.forEach(item => {
+        goodTab.innerHTML += `
+            <div class="item good-item">
+                <div class="item-info">
+                    <span class="item-name">${item.name}</span>
+                    <span class="item-sub">+${item.point.toLocaleString('vi-VN')} Phước</span>
+                </div>
+                <button class="action-btn btn-good" onclick="changePhuoc(${item.point}n)">+ Tích Phước</button>
+            </div>`;
+    });
+
+    // Khởi tạo danh sách 20 Việc Ác
+    const badTab = document.getElementById('bad-tab');
+    acList.forEach(item => {
+        badTab.innerHTML += `
+            <div class="item bad-item">
+                <div class="item-info">
+                    <span class="item-name">${item.name}</span>
+                    <span class="item-sub">-${item.point.toLocaleString('vi-VN')} Phước</span>
+                </div>
+                <button class="action-btn btn-bad" onclick="changePhuoc(-${item.point}n)">- Trừ Phước</button>
+            </div>`;
+    });
+
+    // Khởi tạo danh sách Shop
+    const shopTab = document.getElementById('shop-tab');
+    shopList.forEach(item => {
+        shopTab.innerHTML += `
+            <div class="item shop-item">
+                <div class="item-info">
+                    <span class="item-name">${item.name}</span>
+                    <span class="item-sub">Giá: ${item.price.toLocaleString('vi-VN')} Phước (+${item.phep.toLocaleString('vi-VN')} Phép)</span>
+                </div>
+                <button class="action-btn btn-shop" onclick="buyPhep(${item.price}n, ${item.phep}n)">🛒 Mua</button>
+            </div>`;
+    });
+
+    // Chạy lần đầu
+    updateUI();
 </script>
 
 </body>
