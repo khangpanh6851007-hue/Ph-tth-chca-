@@ -1,209 +1,177 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sổ Tích Phước Cực Lạc & Shop Phép Phật</title>
-    <style>
-        :root {
-            --primary-gold: #ffd700;
-            --bg-dark: #120a00;
-            --card-bg: #231400;
-            --good-color: #2ece75;
-            --bad-color: #e74c3c;
-            --shop-color: #e67e22;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b1d">
+<meta name="description" content="Sổ Tích Phước Cực Lạc - ghi nhận việc thiện, theo dõi công đức và khám phá Shop Phép Phật.">
+<title>🪷 Tích Phước Cực Lạc — Ultra Edition</title>
+<style>
+:root{--bg:#090713;--panel:#151126;--panel2:#1d1732;--gold:#ffd978;--gold2:#f4b942;--text:#f8f3e8;--muted:#b7aec9;--green:#49d99a;--red:#ff7182;--violet:#b69aff;--line:rgba(255,221,143,.19);--shadow:0 18px 60px rgba(0,0,0,.38)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 15% 0%,#30204d 0,transparent 36%),radial-gradient(ellipse at 95% 15%,#4a2b20 0,transparent 28%),linear-gradient(145deg,#090713,#100b1d 55%,#080711);background-attachment:fixed}
+button,input,select{font:inherit}button{cursor:pointer}.app{width:min(1440px,100%);margin:auto;padding:24px}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(255,217,120,.38);border-radius:28px;padding:30px;background:linear-gradient(120deg,rgba(62,38,83,.94),rgba(28,19,43,.94) 55%,rgba(77,48,24,.8));box-shadow:var(--shadow)}
+.hero h1{animation:lotusPulse 3.5s ease-in-out infinite}.hero:after{content:"🪷";position:absolute;right:5%;top:-42px;font-size:190px;opacity:.09;transform:rotate(-16deg);pointer-events:none}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.12;margin:12px 0;color:#ffe6a3;text-shadow:0 4px 28px #d88c3470}.hero p{color:#d5cce0;max-width:720px;margin:0;line-height:1.7}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid var(--line);border-radius:12px;padding:11px 15px;color:var(--text);background:#ffffff0b;font-weight:750;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:var(--gold);background:#ffffff14}.btn.gold{background:linear-gradient(135deg,#ffe6a3,#e5a83b);color:#281806;border:0}.btn.green{background:#174d3c;color:#b8ffe0;border-color:#2d946d}.btn.red{background:#542333;color:#ffd5dc;border-color:#a34a62}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.stat,.panel{background:linear-gradient(145deg,rgba(30,24,49,.95),rgba(17,14,30,.96));border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.stat{padding:18px;min-width:0}.stat .label{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.5px}.stat .value{font-size:clamp(20px,3vw,30px);font-weight:900;color:var(--gold);margin:8px 0 4px;overflow-wrap:anywhere}.stat small{color:var(--muted)}
+.progress-wrap{height:9px;background:#ffffff13;border-radius:99px;overflow:hidden;margin-top:12px}.progress{height:100%;width:0;background:linear-gradient(90deg,#9e75ff,#ffe18b);border-radius:99px;transition:width .35s}
+.rankline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;color:#e5d9f6}.rank-pill{border:1px solid #b69aff66;background:#b69aff18;color:#d8caff;padding:7px 11px;border-radius:99px;font-weight:800;font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}.maincol{min-width:0}.panel{padding:18px;margin-bottom:18px}.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px}.tab{white-space:nowrap;border:1px solid var(--line);background:#ffffff08;color:#d8cfe5;padding:12px 16px;border-radius:12px;font-weight:800}.tab.active{background:linear-gradient(135deg,#ffe6a3,#e5a83b);color:#2a1a05;border-color:transparent}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.section-head h2{margin:0;font-size:20px;color:#ffe6a3}.tools{display:flex;gap:8px;flex-wrap:wrap}.search{min-width:180px;flex:1;background:#0d0a18;border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);outline:none}.search:focus{border-color:var(--gold)}.filter{background:#0d0a18;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:11px}
+.tab-content{display:none}.tab-content.active{display:block}.item-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid #ffffff10;border-radius:15px;background:linear-gradient(110deg,#ffffff0a,#ffffff03);min-width:0}.item.good-item{border-left:3px solid var(--green)}.item.bad-item{border-left:3px solid var(--red)}.item.shop-item{border-left:3px solid var(--gold2)}.item-info{min-width:0}.item-name{display:block;font-weight:800;line-height:1.4}.item-sub{display:block;color:var(--muted);font-size:12px;margin-top:5px;overflow-wrap:anywhere}.action-btn{border:0;border-radius:10px;padding:10px 12px;font-weight:850;white-space:nowrap}.btn-good{background:#1b614a;color:#c7ffe5}.btn-bad{background:#672c3c;color:#ffe0e5}.btn-shop{background:linear-gradient(135deg,#ffe6a3,#d99b32);color:#2c1b04}
+.side h3{margin:0 0 12px;color:#ffe6a3}.side-card{padding:16px;border-radius:16px;background:#ffffff08;border:1px solid #ffffff10;margin-bottom:12px}.side-card p{color:var(--muted);font-size:13px;line-height:1.55;margin:7px 0}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick-grid button{padding:11px 8px;font-size:12px}
+.hidden{display:none!important}.empty{text-align:center;padding:28px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.history-list{display:grid;gap:8px;max-height:370px;overflow:auto}.history-row{display:flex;justify-content:space-between;gap:12px;padding:10px;border-radius:10px;background:#ffffff08;font-size:13px}.history-row small{display:block;color:var(--muted);margin-top:4px}.positive{color:var(--green);font-weight:900}.negative{color:var(--red);font-weight:900}.mission{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff12}.mission:last-child{border:0}.mission strong{font-size:13px}.mission small{display:block;color:var(--muted);margin-top:4px}.badge{font-size:11px;color:#c9ffdf;background:#1c6046;padding:5px 8px;border-radius:99px;white-space:nowrap}
+.footer{text-align:center;color:#8f859f;font-size:12px;padding:24px 8px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f7d98e;color:#281a08;padding:12px 18px;border-radius:12px;font-weight:800;box-shadow:var(--shadow);transition:.25s;z-index:10;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:#05030bd9;display:none;place-items:center;padding:18px;z-index:20}.modal.open{display:grid}.modal-box{width:min(520px,100%);padding:22px;border-radius:20px;background:#19132a;border:1px solid var(--line);box-shadow:var(--shadow)}.modal-box h3{margin-top:0;color:var(--gold)}.modal-box p{color:var(--muted);line-height:1.6}.modal-box textarea{width:100%;min-height:140px;background:#0b0814;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.side>h3{grid-column:1/-1}.side-card{margin:0}}
+@media(max-width:650px){.app{padding:12px}.hero{padding:22px 18px;border-radius:20px}.hero:after{font-size:120px;right:-10px;top:-10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.panel{padding:13px}.item-list{grid-template-columns:1fr}.item{padding:12px}.action-btn{padding:9px;font-size:12px}.side{grid-template-columns:1fr}.tab{padding:10px 12px;font-size:12px}.section-head h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@keyframes lotusPulse{0%,100%{text-shadow:0 0 8px #ffd97844}50%{text-shadow:0 0 24px #ffd978bb}}\n</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+// ===== Mega Expansion: 10,000 ranks / 1,000 treasures / 100 palaces / 365 days =====
+const treasurePrefixes=['Liên Hoa','Bồ Đề','Kim Cang','Tịnh Quang','Từ Bi','Trí Tuệ','Cực Lạc','Vô Lượng','Thiên Giới','An Lành'];
+const treasureSuffixes=['Bảo Châu','Pháp Ấn','Ngọc Bội','Liên Đăng','Bảo Tháp','Tâm Kinh','Kim Liên','Hộ Phù','Minh Châu','Pháp Luân'];
+const treasureCatalogue=Array.from({length:1000},(_,i)=>({id:i+1,name:treasurePrefixes[Math.floor(i/100)]+ ' '+treasureSuffixes[i%10]+' '+String(i+1).padStart(4,'0'),rarity:['Thường','Hiếm','Quý','Sử Thi','Huyền Thoại'][i%5],price:BigInt((i+1)*1000)}));
+const palaceCatalogue=Array.from({length:100},(_,i)=>({id:i+1,realm:REALMS[Math.floor(i/10)],name:'Điện '+['Liên Hoa','Bảo Quang','Tịnh Tâm','Từ Bi','Trí Tuệ','An Lạc','Kim Liên','Pháp Vân','Vô Ưu','Cực Lạc'][i%10]+' '+String(i+1).padStart(3,'0')}));
+const yearMissionNames=Array.from({length:365},(_,i)=>{const base=missionNames[i%missionNames.length];const cycle=Math.floor(i/missionNames.length)+1;return 'Ngày '+(i+1)+': '+base+(cycle>1?' · Thực hành lần '+cycle:'')});
+const RANK_TITLES=['Sơ Tâm','Thiện Tâm','Tịnh Tâm','An Lạc','Bồ Đề','Đại Từ Bi','Trí Tuệ Viên Mãn','Liên Hoa Thánh Cảnh','Cực Lạc Tôn Giả','Vô Lượng Tôn'];
+function calculateLevel10000(){if(phuocDuc<=0n)return 1;const ratio=Number(phuocDuc)/Number(MAX_PHUOC);return Math.max(1,Math.min(10000,1+Math.floor(Math.max(0,ratio)*9999)))}
+function renderTreasureCatalogue(){const root=document.getElementById('treasure-catalogue');if(!root)return;const q=(document.getElementById('treasure-search').value||'').toLocaleLowerCase('vi');const rows=treasureCatalogue.filter(x=>(x.name+' '+x.rarity).toLocaleLowerCase('vi').includes(q)).slice(0,40);root.replaceChildren();rows.forEach(x=>{const d=document.createElement('div');d.className='mini-row';d.textContent='💎 '+x.name+' · '+x.rarity+' · '+fmt(x.price)+' Phước';root.append(d)});if(!rows.length)root.textContent='Không tìm thấy bảo vật.';if(rows.length===40){const note=document.createElement('p');note.className='item-sub';note.textContent='Đang hiển thị tối đa 40 kết quả phù hợp. Nhập thêm từ khóa để lọc sâu hơn.';root.append(note)}}
+function renderPalaces(){const root=document.getElementById('palace-map');if(!root)return;const q=(document.getElementById('palace-search').value||'').toLocaleLowerCase('vi');root.replaceChildren();palaceCatalogue.filter(x=>(x.name+' '+x.realm).toLocaleLowerCase('vi').includes(q)).slice(0,100).forEach(x=>{const d=document.createElement('div');d.className='mini-row';d.textContent='🏯 '+x.name+' · '+x.realm;root.append(d)})}
+function renderYearMissions(){const root=document.getElementById('year-missions');if(!root)return;const done=Array.isArray(daily.yearDone)?daily.yearDone:[];document.getElementById('year-mission-progress').textContent=done.length+'/365 ngày hoàn thành';document.getElementById('year-mission-bar').style.width=(done.length/365*100)+'%';root.replaceChildren();const current=new Date();const dayOfYear=Math.floor((Date.UTC(current.getFullYear(),current.getMonth(),current.getDate())-Date.UTC(current.getFullYear(),0,0))/86400000);const from=Math.max(0,dayOfYear-8),to=Math.min(365,dayOfYear+8);for(let i=from;i<to;i++){const row=document.createElement('div');row.className='mini-row';const b=document.createElement('button');b.className='btn';b.textContent=done.includes(i+1)?'✓ Đã xong':'Xác nhận';b.disabled=done.includes(i+1);b.onclick=()=>completeYearMission(i+1);row.append(document.createTextNode(yearMissionNames[i]+' '),b);root.append(row)}}
+function completeYearMission(day){daily.yearDone=Array.isArray(daily.yearDone)?daily.yearDone:[];if(daily.yearDone.includes(day))return;if(!confirm('Bạn xác nhận đã hoàn thành nhiệm vụ ngày '+day+'?'))return;daily.yearDone.push(day);const reward=1000n;phuocDuc=phuocDuc+reward>MAX_PHUOC?MAX_PHUOC:phuocDuc+reward;addHistory('Nhiệm vụ thiện nguyện ngày '+day,reward,'good');updateUI();toast('Đã ghi nhận ngày '+day+' · +1.000 Phước')}
+const CLOUD_CONFIG_KEY='tichPhuocSupabaseConfig';let cloudClient=null;let cloudUser=null;
+function cloudStatus(msg){const e=document.getElementById('cloud-status');if(e)e.textContent=msg}
+function initCloud(){try{const c=JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY)||'{}');if(c.url)document.getElementById('cloud-url').value=c.url;if(c.key)document.getElementById('cloud-key').value=c.key;if(c.url&&c.key&&window.supabase){cloudClient=window.supabase.createClient(c.url,c.key);cloudClient.auth.getUser().then(({data})=>{cloudUser=data.user||null;cloudStatus(cloudUser?'Đã kết nối: '+cloudUser.email:'Máy chủ đã cấu hình · chưa đăng nhập')})}}catch(e){cloudStatus('Không thể đọc cấu hình máy chủ')}}
+function configureCloud(){const url=document.getElementById('cloud-url').value.trim(),key=document.getElementById('cloud-key').value.trim();if(!/^https:\/\/.+\.supabase\.co$/.test(url)||!key){cloudStatus('Kiểm tra Project URL và public anon key.');return false}localStorage.setItem(CLOUD_CONFIG_KEY,JSON.stringify({url,key}));cloudClient=window.supabase.createClient(url,key);return true}
+async function cloudSignUp(){try{if(!configureCloud())return;const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;if(!email||password.length<8)return cloudStatus('Nhập email và mật khẩu tối thiểu 8 ký tự.');const {data,error}=await cloudClient.auth.signUp({email,password});if(error)throw error;cloudUser=data.user;cloudStatus(data.session?'Đăng ký và đăng nhập thành công.':'Đã gửi yêu cầu đăng ký. Kiểm tra email để xác nhận nếu được yêu cầu.')}catch(e){cloudStatus('Đăng ký lỗi: '+e.message)}}
+async function cloudSignIn(){try{if(!cloudClient&&!configureCloud())return;const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;const {data,error}=await cloudClient.auth.signInWithPassword({email,password});if(error)throw error;cloudUser=data.user;cloudStatus('Đã đăng nhập: '+cloudUser.email);await cloudSync();await cloudLeaderboard()}catch(e){cloudStatus('Đăng nhập lỗi: '+e.message)}}
+async function cloudSignOut(){try{if(!cloudClient)return;const {error}=await cloudClient.auth.signOut();if(error)throw error;cloudUser=null;cloudStatus('Đã đăng xuất khỏi máy chủ.')}catch(e){cloudStatus('Đăng xuất lỗi: '+e.message)}}
+async function cloudSync(){try{if(!cloudClient&&!configureCloud())return;if(!cloudUser){const {data}=await cloudClient.auth.getUser();cloudUser=data.user}if(!cloudUser)return cloudStatus('Bạn cần đăng nhập trước khi đồng bộ.');const displayName=activeAccount;const payload={id:cloudUser.id,display_name:displayName,phuoc:phuocDuc.toString(),owned_phep:ownedPhep.toString(),updated_at:new Date().toISOString()};const {error}=await cloudClient.from('player_profiles').upsert(payload,{onConflict:'id'});if(error)throw error;cloudStatus('Đã đồng bộ dữ liệu lên máy chủ lúc '+new Date().toLocaleTimeString('vi-VN'))}catch(e){cloudStatus('Đồng bộ lỗi: '+e.message+' · Hãy kiểm tra SQL và RLS.')} }
+async function cloudLoad(){try{if(!cloudClient&&!configureCloud())return;if(!cloudUser){const {data}=await cloudClient.auth.getUser();cloudUser=data.user}if(!cloudUser)return cloudStatus('Bạn cần đăng nhập trước khi tải dữ liệu.');const {data,error}=await cloudClient.from('player_profiles').select('phuoc,owned_phep,display_name').eq('id',cloudUser.id).single();if(error)throw error;if(!confirm('Thay dữ liệu hiện tại bằng dữ liệu từ cloud?'))return;phuocDuc=BigInt(data.phuoc||0);ownedPhep=BigInt(data.owned_phep||0);addHistory('Khôi phục dữ liệu từ cloud',0n,'good');updateUI();cloudStatus('Đã tải dữ liệu cloud cho '+data.display_name)}catch(e){cloudStatus('Tải cloud lỗi: '+e.message)}}
+async function cloudLeaderboard(){try{if(!cloudClient&&!configureCloud())return;const {data,error}=await cloudClient.from('player_profiles').select('display_name,phuoc,updated_at').order('phuoc',{ascending:false}).limit(50);if(error)throw error;const root=document.getElementById('global-leaderboard');root.replaceChildren();(data||[]).forEach((r,i)=>{const d=document.createElement('div');d.className='mini-row';d.textContent=(i+1)+'. '+r.display_name+' · '+BigInt(r.phuoc||0).toLocaleString('vi-VN')+' Phước';root.append(d)});if(!data?.length)root.textContent='Chưa có người chơi công khai trên bảng xếp hạng.'}catch(e){document.getElementById('global-leaderboard').textContent='Không tải được BXH: '+e.message}}
+const _renderExpandedOld=renderExpanded;
+renderExpanded=function(){_renderExpandedOld();const level=calculateLevel10000();const el=document.getElementById('level-10000');if(el)el.textContent=level.toLocaleString('vi-VN')+' / 10.000';const title=document.getElementById('level-title');if(title)title.textContent=RANK_TITLES[Math.min(9,Math.floor((level-1)/1000))];renderTreasureCatalogue();renderPalaces();renderYearMissions()};
+const _updateUIOld=updateUI;
+updateUI=function(){_updateUIOld();renderExpanded();};
 
-        body {
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--bg-dark);
-            color: #fff;
-            margin: 0;
-            padding: 10px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .container {
-            max-width: 600px;
-            width: 100%;
-            background: linear-gradient(180deg, #2a1800 0%, #120a00 100%);
-            border: 2px solid var(--primary-gold);
-            border-radius: 15px;
-            padding: 15px;
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
-            box-sizing: border-box;
-        }
-
-        h1 {
-            text-align: center;
-            color: var(--primary-gold);
-            font-size: 1.4em;
-            margin-top: 5px;
-        }
-
-        /* Dashboard */
-        .dashboard {
-            background-color: rgba(0, 0, 0, 0.5);
-            border: 1px solid var(--primary-gold);
-            border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 15px;
-        }
-
-        .stat-box {
-            margin: 8px 0;
-            font-size: 0.95em;
-        }
-
-        .stat-value {
-            font-weight: bold;
-            color: var(--primary-gold);
-            word-break: break-all;
-            font-size: 0.9em;
-        }
-
-        /* Tab Controls */
-        .tab-buttons {
-            display: flex;
-            gap: 5px;
-            margin-bottom: 15px;
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 10px 5px;
-            border: 1px solid var(--primary-gold);
-            background: rgba(255,215,0,0.1);
-            color: var(--primary-gold);
-            font-weight: bold;
-            font-size: 0.85em;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .tab-btn.active {
-            background: var(--primary-gold);
-            color: #000;
-        }
-
-        /* Content Sections */
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.05);
-            margin: 8px 0;
-            padding: 10px;
-            border-radius: 8px;
-            border-left: 4px solid #fff;
-        }
-
-        .item.good-item { border-left-color: var(--good-color); }
-        .item.bad-item { border-left-color: var(--bad-color); }
-        .item.shop-item { border-left-color: var(--shop-color); }
-
-        .item-info {
-            flex-grow: 1;
-            padding-right: 10px;
-        }
-
-        .item-name {
-            font-size: 0.9em;
-            font-weight: bold;
-            display: block;
-        }
-
-        .item-sub {
-            font-size: 0.75em;
-            color: #ccc;
-            word-break: break-all;
-        }
-
-        button.action-btn {
-            border: none;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .btn-good { background-color: var(--good-color); color: #000; }
-        .btn-bad { background-color: var(--bad-color); color: #fff; }
-        .btn-shop { background-color: var(--shop-color); color: #fff; }
-
-        .btn-reset {
-            width: 100%;
-            background: transparent;
-            border: 1px solid var(--bad-color);
-            color: var(--bad-color);
-            padding: 10px;
-            border-radius: 8px;
-            margin-top: 20px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        button:active { transform: scale(0.95); }
-    </style>
+initCloud();
+</script>
 </head>
 <body>
-
-<div class="container">
-    <h1>🪷 TÍCH PHƯỚC CỰC LẠC 🪷</h1>
-
-    <!-- Bảng thông số -->
-    <div class="dashboard">
-        <div class="stat-box">
-            🏺 <strong>Ống Phước Đức:</strong><br>
-            <span id="phuoc-val" class="stat-value">0</span> / <br>
-            <span id="max-phuoc-val" class="stat-value" style="color: #aaa;">10.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000</span>
-        </div>
-        <hr style="border-color: rgba(255,215,0,0.2)">
-        <div class="stat-box">
-            ✨ <strong>Phép Phật Cõi Tây Phương (1.000 Phước = 1 Phép):</strong><br>
-            <span id="phep-val" class="stat-value">0</span>
-        </div>
-        <div class="stat-box" style="margin-top:5px; color: #ffd700;">
-            🛍️ <strong>Phép Phật Đã Mua Trong Shop:</strong> <span id="owned-phep" style="font-weight:bold;">0</span>
-        </div>
-    </div>
-
-    <!-- Thanh chuyển Tab -->
-    <div class="tab-buttons">
-        <button class="tab-btn active" onclick="switchTab('good-tab', this)">20 Việc Thiện</button>
-        <button class="tab-btn" onclick="switchTab('bad-tab', this)">20 Việc Ác</button>
-        <button class="tab-btn" onclick="switchTab('shop-tab', this)">Shop Phép Phật</button>
-    </div>
-
-    <!-- Tab 20 Việc Thiện -->
-    <div id="good-tab" class="tab-content active"></div>
-
-    <!-- Tab 20 Việc Ác -->
-    <div id="bad-tab" class="tab-content"></div>
-
-    <!-- Tab Shop Phép Phật -->
-    <div id="shop-tab" class="tab-content"></div>
-
-    <!-- Nút Reset -->
-    <button class="btn-reset" onclick="resetData()">🔄 Reset Lại Ban Đầu</button>
+<div class="app">
+<header class="hero">
+  <div class="eyebrow">✦ phiên bản đại nâng cấp · 2026 ✦</div>
+  <h1>🪷 TÍCH PHƯỚC CỰC LẠC</h1>
+  <p>Sổ ghi nhận việc thiện, nhắc nhở sống lành và quản lý điểm Phước trong trải nghiệm mô phỏng. Dữ liệu được lưu ngay trên thiết bị của bạn.</p>
+  <div class="top-actions">
+    <button class="btn gold" onclick="switchTab('good-tab',document.querySelector('[data-tab=good-tab]'))">＋ Tích Phước</button>
+    <button class="btn" onclick="openBackup()">⇧ Sao lưu dữ liệu</button>
+    <button class="btn" onclick="document.getElementById('restoreFile').click()">⇩ Khôi phục</button>
+    <button class="btn red" onclick="resetData()">↺ Reset dữ liệu</button>
+    <input id="restoreFile" type="file" accept="application/json" hidden onchange="restoreData(event)">
+  </div>
+</header>
+<section class="stats">
+  <div class="stat"><div class="label">🏺 ỐNG PHƯỚC ĐỨC</div><div class="value" id="phuoc-val">0</div><small id="max-label">Giới hạn: 10^43 Phước</small><div class="progress-wrap"><div class="progress" id="progress"></div></div></div>
+  <div class="stat"><div class="label">✨ PHÉP PHẬT QUY ĐỔI</div><div class="value" id="phep-val">0</div><small>1.000 Phước = 1 Phép</small></div>
+  <div class="stat"><div class="label">🛍️ PHÉP ĐÃ MUA</div><div class="value" id="owned-phep">0</div><small>Tổng số phép đã sở hữu</small></div>
+  <div class="stat"><div class="label">📜 GIAO DỊCH</div><div class="value" id="history-count">0</div><small id="save-state">Lưu tự động trên thiết bị</small></div>
+</section>
+<div class="rankline"><span id="rank-text">🌱 Cấp bậc: Sơ Tâm</span><span class="rank-pill" id="rank-next">Hãy tiếp tục gieo việc lành</span></div>
+<div class="layout">
+<main class="maincol">
+  <nav class="tabs panel">
+    <button class="tab active" data-tab="good-tab" onclick="switchTab('good-tab',this)">🌱 20 Việc Thiện</button>
+    <button class="tab" data-tab="bad-tab" onclick="switchTab('bad-tab',this)">⚖️ 20 Việc Ác</button>
+    <button class="tab" data-tab="shop-tab" onclick="switchTab('shop-tab',this)">🛍️ Shop Phép Phật</button>
+    <button class="tab" data-tab="history-tab" onclick="switchTab('history-tab',this)">📜 Lịch sử</button>
+  </nav>
+  <section id="good-tab" class="tab-content active panel">
+    <div class="section-head"><h2>🌱 Danh sách 20 việc thiện</h2><div class="tools"><input class="search" id="good-search" placeholder="Tìm việc thiện..." oninput="renderList('good')"></div></div>
+    <div class="item-list" id="good-list"></div>
+  </section>
+  <section id="bad-tab" class="tab-content panel">
+    <div class="section-head"><h2>⚖️ Danh sách 20 việc ác</h2><div class="tools"><input class="search" id="bad-search" placeholder="Tìm việc ác..." oninput="renderList('bad')"></div></div>
+    <div class="item-list" id="bad-list"></div>
+  </section>
+  <section id="shop-tab" class="tab-content panel">
+    <div class="section-head"><h2>🛍️ Shop Phép Phật</h2><div class="tools"><input class="search" id="shop-search" placeholder="Tìm vật phẩm..." oninput="renderList('shop')"><select class="filter" id="shop-sort" onchange="renderList('shop')"><option value="asc">Giá thấp → cao</option><option value="desc">Giá cao → thấp</option></select></div></div>
+    <div class="item-list" id="shop-list"></div>
+  </section>
+  <section id="history-tab" class="tab-content panel">
+    <div class="section-head"><h2>📜 Nhật ký công đức</h2><button class="btn red" onclick="clearHistory()">Xóa lịch sử</button></div>
+    <div class="history-list" id="history-list"></div>
+  </section>
+</main>
+<aside class="side">
+  <h3>🌟 Trung tâm tu tập</h3>
+  <div class="side-card"><h3>🎯 Nhiệm vụ hằng ngày</h3><div id="missions"></div><p>Nhiệm vụ được làm mới theo ngày trên thiết bị.</p></div>
+  <div class="side-card"><h3>⚡ Thao tác nhanh</h3><div class="quick-grid">
+    <button class="btn green" onclick="changePhuoc(1000n,'Tích nhanh +1.000')">+1.000</button>
+    <button class="btn green" onclick="changePhuoc(10000n,'Tích nhanh +10.000')">+10.000</button>
+    <button class="btn" onclick="showStats()">📊 Thống kê</button>
+    <button class="btn" onclick="openBackup()">💾 Sao lưu</button>
+  </div></div>
+  <div class="side-card"><h3>💡 Gợi ý phát triển</h3>
+    <p>• Chuỗi ngày thực hiện việc thiện.</p><p>• Huy hiệu theo mốc Phước.</p><p>• Bộ sưu tập vật phẩm đã mua.</p><p>• Mục tiêu cá nhân và nhắc nhở.</p><p>• Bảng thành tích theo tuần/tháng.</p>
+  </div>
+  <div class="side-card"><h3>⚠️ Lưu ý</h3><p>Đây là ứng dụng ghi điểm mang tính giải trí và tự nhắc nhở. Điểm số, vật phẩm và phép quy đổi không đại diện cho công đức hay nghi lễ tôn giáo ngoài đời thực.</p></div>
+</aside>
 </div>
 
-<script>
-    // Điểm tối đa: 10.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000 (10^43)
-    const MAX_PHUOC = BigInt("10000000000000000000000000000000000000000000");
-    let phuocDuc = 0n;
-    let ownedPhep = 0n;
+<section class="panel" id="expanded-features">
+<div class="section-head"><h2>🏯 Đại điện Cực Lạc · Tính năng mở rộng</h2><span class="rank-pill">2026</span></div>
+<div class="item-list">
+<div class="side-card"><h3>🏆 Bảng xếp hạng</h3><div id="leaderboard"></div><p>Trong các hồ sơ lưu trên thiết bị.</p></div>
+<div class="side-card"><h3>💎 Kho báu phép thuật nhà Phật</h3><p id="treasure">Rương sen bí ẩn</p><button class="btn gold" onclick="openTreasure()">Mở kho báu · 100.000 Phước</button></div>
+<div class="side-card"><h3>🎁 Quà tặng mỗi ngày</h3><p id="gift-status">Quà đăng nhập 5.000 Phước</p><button class="btn gold" id="gift-btn" onclick="claimDailyGift()">Nhận quà hôm nay</button></div>
+<div class="side-card"><h3>🔥 Vòng quay may mắn</h3><p id="wheel-result">Một lượt quay mỗi ngày</p><button class="btn" id="wheel-btn" onclick="spinWheel()">Quay may mắn</button></div>
+<div class="side-card"><h3>🪷 Bản đồ 10 cảnh giới</h3><div id="realm-map"></div></div>
+<div class="side-card"><h3>🎖️ Bộ sưu tập huy hiệu</h3><div id="badges"></div></div>
+<div class="side-card"><h3>🌸 100 nhiệm vụ thiện nguyện</h3><p id="mission-count"></p><div id="mission-library"></div></div>
+<div class="side-card"><h3>🪷 100 cấp bậc tu hành</h3><p id="rank-progress">Cấp 1/100</p><div class="progress-wrap"><div class="progress" id="rank-progress-bar"></div></div></div>
+</div>
+<div class="section-head" style="margin-top:18px"><h2>📊 Biểu đồ tăng trưởng Phước</h2></div>
+<canvas id="growth-chart" width="900" height="220" style="width:100%;height:220px;background:#0d0a18;border:1px solid var(--line);border-radius:14px"></canvas>
+<div class="section-head" style="margin-top:18px"><h2>📅 Lịch sử theo thời gian</h2><div class="tools"><input class="search" id="history-date" type="date" onchange="renderHistory()"><select class="filter" id="history-period" onchange="renderHistory()"><option value="all">Tất cả</option><option value="day">Hôm nay</option><option value="month">Tháng này</option><option value="year">Năm nay</option></select></div></div>
+<div class="side-card"><h3>🔔 Thông báo nhiệm vụ</h3><p id="notify-status">Bật thông báo trình duyệt để nhận lời nhắc.</p><button class="btn" onclick="enableNotifications()">Bật thông báo</button></div><div class="side-card"><h3>🌐 Nhiều hồ sơ & đồng bộ</h3><div class="tools"><select id="account-select" class="filter" onchange="switchAccount(this.value)"></select><input id="new-account" class="search" placeholder="Tên hồ sơ mới"><button class="btn gold" onclick="createAccount()">＋ Tạo hồ sơ</button></div><p id="sync-status">Lưu cục bộ trên thiết bị. Dùng sao lưu JSON để chuyển máy.</p><p>Đồng bộ đám mây thực sự cần máy chủ/API; bản này chưa tự kết nối máy chủ bên ngoài.</p></div>
+</section>
 
+
+<section class="panel" id="mega-2026">
+ <div class="section-head"><h2>🌌 Đại hệ thống tu hành 2026</h2><span class="rank-pill">10.000 cấp · 1.000 bảo vật · 100 điện · 365 ngày</span></div>
+ <div class="stats">
+  <div class="stat"><div class="label">🌌 CẤP TU HÀNH</div><div class="value" id="level-10000">1 / 10.000</div><small id="level-title">Sơ Tâm</small></div>
+  <div class="stat"><div class="label">💎 BẢO VẬT</div><div class="value">1.000</div><small>Danh mục kho báu</small></div>
+  <div class="stat"><div class="label">🏯 CUNG ĐIỆN</div><div class="value">100</div><small>10 cảnh giới × 10 điện</small></div>
+  <div class="stat"><div class="label">🌸 NHIỆM VỤ</div><div class="value">365</div><small>Hành trình mỗi ngày trong năm</small></div>
+ </div>
+ <div class="item-list">
+  <div class="side-card"><h3>💎 Danh mục 1.000 bảo vật</h3><input id="treasure-search" class="search" placeholder="Tìm bảo vật..." oninput="renderTreasureCatalogue()"><div id="treasure-catalogue"></div></div>
+  <div class="side-card"><h3>🏯 Bản đồ 100 cung điện Cực Lạc</h3><input id="palace-search" class="search" placeholder="Tìm cung điện..." oninput="renderPalaces()"><div id="palace-map"></div></div>
+  <div class="side-card"><h3>🌸 Hành trình 365 ngày thiện nguyện</h3><p id="year-mission-progress">0/365 ngày hoàn thành</p><div class="progress-wrap"><div class="progress" id="year-mission-bar"></div></div><div id="year-missions"></div></div>
+  <div class="side-card"><h3>🔐 Đăng nhập & đồng bộ trực tuyến</h3>
+   <label class="item-sub" for="cloud-url">Supabase Project URL</label><input id="cloud-url" class="search" placeholder="https://your-project.supabase.co">
+   <label class="item-sub" for="cloud-key">Supabase anon/public key</label><input id="cloud-key" class="search" placeholder="sb_publishable_... hoặc anon key" type="password">
+   <div class="tools" style="margin-top:8px"><input id="auth-email" class="search" type="email" placeholder="Email"><input id="auth-password" class="search" type="password" placeholder="Mật khẩu"></div>
+   <div class="tools" style="margin-top:8px"><button class="btn gold" onclick="cloudSignUp()">Đăng ký</button><button class="btn" onclick="cloudSignIn()">Đăng nhập</button><button class="btn red" onclick="cloudSignOut()">Đăng xuất</button></div>
+   <div class="tools" style="margin-top:8px"><button class="btn green" onclick="cloudSync()">Đồng bộ lên cloud</button><button class="btn" onclick="cloudLoad()">Tải dữ liệu cloud</button><button class="btn" onclick="cloudLeaderboard()">BXH toàn cầu</button></div>
+   <p id="cloud-status">Chưa cấu hình máy chủ. Dữ liệu hiện tại vẫn được lưu cục bộ.</p>
+   <p class="item-sub">Cần tạo Supabase project, chạy tệp SQL đi kèm và nhập URL + public anon key. Không nhập service_role key vào website.</p>
+  </div>
+ </div>
+ <div class="section-head" style="margin-top:18px"><h2>🏆 Bảng xếp hạng toàn cầu</h2><span class="item-sub">Dữ liệu người chơi đã đồng ý công khai tên hiển thị</span></div>
+ <div id="global-leaderboard" class="side-card">Đăng nhập và chọn “BXH toàn cầu” để tải bảng xếp hạng.</div>
+</section>
+
+<footer class="footer">🪷 TÍCH PHƯỚC CỰC LẠC · ULTRA EDITION 2026 · Dữ liệu lưu cục bộ trong trình duyệt</footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><h3 id="modal-title">Thông tin</h3><p id="modal-text"></p><textarea id="backupText" class="hidden" readonly></textarea><div class="top-actions"><button class="btn gold" id="modal-primary" onclick="closeModal()">Đóng</button><button class="btn hidden" id="copyBackup" onclick="copyBackup()">Sao chép JSON</button></div></div></div>
+<script>
+const STORAGE_KEY='tichPhuocCucLac_ultra_v2';
     // Danh sách 20 Việc Thiện
     const thienList = [
         { name: "1. Phóng sinh cứu mạng chúng sinh", point: 1000n },
@@ -276,93 +244,64 @@
         { name: "20. Cực Lạc Thượng Phẩm Phù", price: 1000000000000000000000000n, phep: 1000000000000000000n }
     ];
 
-    // Cập nhật giao diện
-    function updateUI() {
-        document.getElementById('phuoc-val').innerText = phuocDuc.toLocaleString('vi-VN');
-        let phepPhat = phuocDuc / 1000n;
-        document.getElementById('phep-val').innerText = phepPhat.toLocaleString('vi-VN');
-        document.getElementById('owned-phep').innerText = ownedPhep.toLocaleString('vi-VN');
-    }
 
-    // Cộng/Trừ Phước
-    function changePhuoc(amount) {
-        phuocDuc += amount;
-        if (phuocDuc < 0n) phuocDuc = 0n;
-        if (phuocDuc > MAX_PHUOC) phuocDuc = MAX_PHUOC;
-        updateUI();
-    }
+const MAX_PHUOC = BigInt("10000000000000000000000000000000000000000000");
+let phuocDuc=0n,ownedPhep=0n,history=[],daily={date:'',done:[]};
+const fmt=n=>BigInt(n).toLocaleString('vi-VN');
+function safeParseBig(v){try{return BigInt(v||0)}catch{return 0n}}
+function saveData(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({phuocDuc:String(phuocDuc),ownedPhep:String(ownedPhep),history:history.slice(0,250),daily}));document.getElementById('save-state').textContent='✓ Đã lưu tự động'}catch(e){document.getElementById('save-state').textContent='Không thể lưu trên thiết bị'}}
+function loadData(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');phuocDuc=safeParseBig(d.phuocDuc);ownedPhep=safeParseBig(d.ownedPhep);history=Array.isArray(d.history)?d.history:[];daily=d.daily||{date:'',done:[]}}catch(e){phuocDuc=0n;ownedPhep=0n;history=[]}if(daily.date!==today()){daily={date:today(),done:[]};saveData()}}
+function today(){return new Date().toLocaleDateString('en-CA')}
+function addHistory(label,amount,type='good'){history.unshift({label,amount:String(amount),type,time:new Date().toLocaleString('vi-VN')});history=history.slice(0,250)}
+function updateUI(){document.getElementById('phuoc-val').textContent=fmt(phuocDuc);document.getElementById('phep-val').textContent=fmt(phuocDuc/1000n);document.getElementById('owned-phep').textContent=fmt(ownedPhep);document.getElementById('history-count').textContent=history.length;const pct=Number(phuocDuc*100n/MAX_PHUOC);document.getElementById('progress').style.width=Math.min(100,pct)+'%';updateRank();renderHistory();renderMissions();saveData()}
+function changePhuoc(amount,label='Điều chỉnh Phước'){const before=phuocDuc;phuocDuc+=amount;if(phuocDuc<0n)phuocDuc=0n;if(phuocDuc>MAX_PHUOC)phuocDuc=MAX_PHUOC;const delta=phuocDuc-before;if(delta!==0n){addHistory(label,delta,delta>0n?'good':'bad');updateUI();toast((delta>0n?'+':'')+fmt(delta)+' Phước')}}
+function buyPhep(price,phepAmount,name){if(phuocDuc<price){toast('Ống Phước Đức không đủ để mua vật phẩm này!');return}if(!confirm('Xác nhận mua '+name+' với giá '+fmt(price)+' Phước?'))return;phuocDuc-=price;ownedPhep+=phepAmount;addHistory('Mua '+name,-price,'shop');updateUI();toast('Mua thành công · +'+fmt(phepAmount)+' Phép Phật')}
+function switchTab(id,btn){document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');if(btn)btn.classList.add('active')}
+function makeItem(item,type){const div=document.createElement('div');div.className='item '+(type==='good'?'good-item':type==='bad'?'bad-item':'shop-item');const info=document.createElement('div');info.className='item-info';const name=document.createElement('span');name.className='item-name';name.textContent=item.name;const sub=document.createElement('span');sub.className='item-sub';const btn=document.createElement('button');btn.className='action-btn '+(type==='good'?'btn-good':type==='bad'?'btn-bad':'btn-shop');if(type==='good'){sub.textContent='+'+fmt(item.point)+' Phước';btn.textContent='+ Tích Phước';btn.onclick=()=>changePhuoc(item.point,item.name)}else if(type==='bad'){sub.textContent='−'+fmt(item.point)+' Phước';btn.textContent='− Trừ Phước';btn.onclick=()=>changePhuoc(-item.point,item.name)}else{sub.textContent='Giá: '+fmt(item.price)+' Phước · Nhận '+fmt(item.phep)+' Phép';btn.textContent='🛒 Mua';btn.onclick=()=>buyPhep(item.price,item.phep,item.name)}info.append(name,sub);div.append(info,btn);return div}
+function renderList(type){const list=type==='good'?thienList:type==='bad'?acList:shopList;const q=document.getElementById(type+'-search').value.toLocaleLowerCase('vi');let items=list.filter(x=>x.name.toLocaleLowerCase('vi').includes(q));if(type==='shop')items.sort((a,b)=>document.getElementById('shop-sort').value==='asc'?(a.price<b.price?-1:1):(a.price>b.price?-1:1));const root=document.getElementById(type+'-list');root.replaceChildren();items.forEach(x=>root.append(makeItem(x,type)));if(!items.length)root.innerHTML='<div class="empty">Không tìm thấy nội dung phù hợp.</div>'}
+function renderHistory(){const root=document.getElementById('history-list');if(!root)return;root.replaceChildren();if(!history.length){root.innerHTML='<div class="empty">Chưa có giao dịch nào. Hãy bắt đầu ghi nhận hoạt động của bạn.</div>';return}history.forEach(h=>{const row=document.createElement('div');row.className='history-row';const left=document.createElement('div');left.textContent=h.label;const small=document.createElement('small');small.textContent=h.time;left.append(small);const right=document.createElement('strong');right.className=Number(h.amount)>=0?'positive':'negative';right.textContent=(Number(h.amount)>0?'+':'')+fmt(safeParseBig(h.amount));row.append(left,right);root.append(row)})}
+const missionDefs=[{id:'good1',name:'Ghi nhận một việc thiện',desc:'Tích ít nhất một lần hôm nay',reward:1000n},{id:'good2',name:'Gieo thêm điều lành',desc:'Tích tổng cộng từ 5.000 Phước',reward:5000n},{id:'visit',name:'Khám phá sổ công đức',desc:'Mở tab lịch sử giao dịch',reward:500n}];
+function renderMissions(){const root=document.getElementById('missions');if(!root)return;root.replaceChildren();missionDefs.forEach(m=>{const done=daily.done.includes(m.id);const row=document.createElement('div');row.className='mission';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=m.name;const small=document.createElement('small');small.textContent=m.desc+' · thưởng '+fmt(m.reward)+' Phước';info.append(strong,small);const b=document.createElement('button');b.className='btn '+(done?'green':'');b.textContent=done?'✓ Xong':'Nhận';b.disabled=done;b.onclick=()=>claimMission(m);row.append(info,b);root.append(row)})}
+function claimMission(m){if(daily.done.includes(m.id))return;if(m.id==='good1'&&!history.some(h=>h.type==='good'&&h.time.startsWith(new Date().toLocaleDateString('vi-VN')))){toast('Hãy tích Phước từ việc thiện trước nhé!');return}if(m.id==='good2'&&phuocDuc<5000n){toast('Cần có ít nhất 5.000 Phước để hoàn thành.');return}if(m.id==='visit'&&document.getElementById('history-tab').classList.contains('active')===false){toast('Hãy mở tab Lịch sử trước nhé!');return}daily.done.push(m.id);phuocDuc=phuocDuc+m.reward>MAX_PHUOC?MAX_PHUOC:phuocDuc+m.reward;addHistory('Thưởng nhiệm vụ: '+m.name,m.reward,'good');updateUI();toast('Hoàn thành nhiệm vụ · +'+fmt(m.reward)+' Phước')}
+function updateRank(){const ranks=[['Sơ Tâm',0n],['Thiện Tâm',10000n],['Tịnh Tâm',1000000n],['Bồ Đề',100000000n],['Đại Từ Bi',10000000000n],['Cực Lạc',1000000000000n],['Vô Lượng',1000000000000000n]];let current=ranks[0],next=null;for(let i=0;i<ranks.length;i++){if(phuocDuc>=ranks[i][1]){current=ranks[i];next=ranks[i+1]||null}}document.getElementById('rank-text').textContent='🏅 Cấp bậc: '+current[0];document.getElementById('rank-next').textContent=next?'Còn '+fmt(next[1]-phuocDuc)+' Phước lên '+next[0]:'Đã đạt bậc cao nhất!'}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+function showStats(){const good=history.filter(x=>x.type==='good').length,bad=history.filter(x=>x.type==='bad').length,shop=history.filter(x=>x.type==='shop').length;openModal('📊 Thống kê tổng quan','Số dư hiện tại: '+fmt(phuocDuc)+' Phước. Giao dịch tăng Phước: '+good+'. Giao dịch trừ Phước: '+bad+'. Lượt mua Shop: '+shop+'. Tổng Phép đang sở hữu: '+fmt(ownedPhep)+'.')}
+function openModal(title,msg){document.getElementById('modal-title').textContent=title;document.getElementById('modal-text').textContent=msg;document.getElementById('backupText').classList.add('hidden');document.getElementById('copyBackup').classList.add('hidden');document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function openBackup(){const payload={app:'TichPhuocCucLac',version:2,exportedAt:new Date().toISOString(),phuocDuc:String(phuocDuc),ownedPhep:String(ownedPhep),history,daily};document.getElementById('modal-title').textContent='💾 Sao lưu dữ liệu';document.getElementById('modal-text').textContent='Sao chép nội dung JSON bên dưới hoặc tải tệp bằng nút tải xuống.';const ta=document.getElementById('backupText');ta.value=JSON.stringify(payload,null,2);ta.classList.remove('hidden');document.getElementById('copyBackup').classList.remove('hidden');document.getElementById('modal-primary').textContent='Đóng';document.getElementById('modal').classList.add('open');const blob=new Blob([ta.value],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tich-phuoc-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function copyBackup(){const ta=document.getElementById('backupText');ta.select();document.execCommand('copy');toast('Đã sao chép dữ liệu JSON')}
+function restoreData(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(d.app!=='TichPhuocCucLac')throw Error('Sai định dạng');phuocDuc=safeParseBig(d.phuocDuc);ownedPhep=safeParseBig(d.ownedPhep);history=Array.isArray(d.history)?d.history:[];daily=d.daily||{date:today(),done:[]};updateUI();toast('Khôi phục dữ liệu thành công')}catch(e){toast('Tệp sao lưu không hợp lệ')}event.target.value=''};reader.readAsText(file)}
+function clearHistory(){if(!confirm('Xóa toàn bộ nhật ký? Số dư Phước và vật phẩm vẫn được giữ.'))return;history=[];updateUI();toast('Đã xóa lịch sử')}
+function resetData(){if(!confirm('Đưa số dư Phước, vật phẩm, nhiệm vụ và lịch sử về 0?'))return;phuocDuc=0n;ownedPhep=0n;history=[];daily={date:today(),done:[]};updateUI();toast('Đã đặt lại dữ liệu')}
 
-    // Mua Phép Phật
-    function buyPhep(price, phepAmount) {
-        if (phuocDuc >= price) {
-            phuocDuc -= price;
-            ownedPhep += phepAmount;
-            updateUI();
-            alert("✨ Mua thành công! Bạn đã nhận " + phepAmount.toLocaleString('vi-VN') + " Phép Phật.");
-        } else {
-            alert("⚠️ Ống Phước Đức không đủ Phước để mua Phép Phật này!");
-        }
-    }
+const missionNames=["Giúp đỡ người lớn tuổi", "Hỏi thăm người thân", "Chia sẻ bữa ăn", "Nhặt rác nơi công cộng", "Trồng và chăm sóc cây", "Đọc sách nuôi dưỡng tâm lành", "Nói lời tử tế", "Lắng nghe người cần chia sẻ", "Tiết kiệm nước sạch", "Ủng hộ hoạt động cộng đồng", "Hiến máu khi đủ điều kiện", "Dạy học miễn phí", "Quyên góp sách cũ", "Giúp người khuyết tật tiếp cận", "Thăm hỏi người neo đơn", "Hỗ trợ trẻ em học tập", "Chăm sóc vật nuôi", "Bảo vệ môi trường sống", "Tham gia dọn vệ sinh", "Chia sẻ kỹ năng hữu ích", "Nấu một bữa ăn sẻ chia", "Tặng quần áo còn tốt", "Giúp người qua đường an toàn", "Nhường chỗ nơi công cộng", "Hỗ trợ hàng xóm", "Gọi điện hỏi thăm cha mẹ", "Xin lỗi khi làm sai", "Tha thứ và hóa giải hiểu lầm", "Không nói lời gây tổn thương", "Khuyến khích người khác làm điều tốt", "Tắt thiết bị khi không dùng", "Phân loại rác tại nhà", "Dùng bình nước cá nhân", "Hạn chế đồ nhựa dùng một lần", "Chăm sóc cây xanh", "Dọn sạch một góc phố", "Tái sử dụng đồ dùng", "Bảo vệ động vật hoang dã", "Đi bộ quãng đường ngắn", "Tiết kiệm điện", "Chia sẻ kiến thức đúng đắn", "Hướng dẫn người mới học", "Tặng dụng cụ học tập", "Động viên người thất bại", "Giúp người tìm việc", "Hỗ trợ người gặp khó khăn", "Tham gia hiến tặng sách", "Dành thời gian cho gia đình", "Giữ lời hứa", "Cảm ơn người đã giúp mình", "Thực hành lắng nghe", "Thiền hoặc tĩnh tâm", "Đọc một trang sách thiện lành", "Tập kiềm chế nóng giận", "Không lan truyền tin chưa rõ", "Tôn trọng sự khác biệt", "Góp ý với lòng chân thành", "Chủ động hòa giải", "Giữ gìn nơi sinh hoạt chung", "Tôn trọng công sức lao động", "Ủng hộ sản phẩm địa phương", "Chia sẻ đồ dùng còn tốt", "Giúp người bị lạc tìm hỗ trợ", "Nhường đường khi tham gia giao thông", "Hỗ trợ sơ cứu trong khả năng", "Báo cơ quan chức năng khi cần", "Thăm người bệnh phù hợp", "Đóng góp công sức tình nguyện", "Giúp đỡ đồng nghiệp", "Chia sẻ cơ hội học tập", "Chăm sóc sức khỏe gia đình", "Nấu ăn tránh lãng phí", "Tặng suất ăn", "Giúp trẻ qua đường an toàn", "Hỗ trợ người khiếm thị khi được đồng ý", "Dọn dẹp khu sinh hoạt", "Góp ý xây dựng cộng đồng", "Tổ chức hoạt động xanh", "Tặng cây giống", "Chia sẻ thông tin cứu trợ xác thực", "Thực hành biết ơn", "Nói lời xin lỗi chân thành", "Không phán xét vội vàng", "Giúp người mới hòa nhập", "Tôn trọng người phục vụ", "Bảo vệ tài sản chung", "Giữ vệ sinh nguồn nước", "Tặng đồ dùng học tập", "Hỗ trợ người gặp thiên tai qua kênh uy tín", "Lan tỏa câu chuyện tử tế", "Làm một việc tốt thầm lặng", "Giúp đỡ không mong đền đáp", "Dành thời gian cho người thân", "Học thêm kỹ năng hữu ích", "Chia sẻ lời động viên", "Giúp người già sử dụng công nghệ", "Tham gia hoạt động thiện nguyện", "Bảo vệ trẻ em an toàn", "Tôn trọng sự sống", "Hồi hướng điều lành bằng hành động tốt"];
+const missionLibrary=missionNames.map((name,i)=>({id:'mission'+(i+1),name,reward:BigInt((i+1)*100)}));
+const REALMS=['Nhân Gian','Thiện Đạo','Tịnh Tâm','An Lạc','Bồ Đề','Từ Bi','Trí Tuệ','Liên Hoa','Cực Lạc','Vô Lượng'];
+const ACC_KEY='tichPhuocAccounts2026';let accounts={};let activeAccount='Mặc định';
+function persistAccounts(){accounts[activeAccount]={phuocDuc:String(phuocDuc),ownedPhep:String(ownedPhep),history,daily};localStorage.setItem(ACC_KEY,JSON.stringify(accounts))}
+function initAccounts(){try{accounts=JSON.parse(localStorage.getItem(ACC_KEY)||'{}')}catch{accounts={}}if(!accounts[activeAccount])persistAccounts();refreshAccounts()}
+function refreshAccounts(){const el=document.getElementById('account-select');if(!el)return;el.replaceChildren();Object.keys(accounts).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;el.append(o)});el.value=activeAccount}
+function createAccount(){const n=document.getElementById('new-account').value.trim();if(!n)return toast('Nhập tên hồ sơ');persistAccounts();if(accounts[n])return toast('Hồ sơ đã tồn tại');accounts[n]={phuocDuc:'0',ownedPhep:'0',history:[],daily:{date:today(),done:[]}};activeAccount=n;switchAccount(n);document.getElementById('new-account').value=''}
+function switchAccount(n){persistAccounts();activeAccount=n;const a=accounts[n]||{};phuocDuc=safeParseBig(a.phuocDuc);ownedPhep=safeParseBig(a.ownedPhep);history=a.history||[];daily=a.daily||{date:today(),done:[]};updateUI();refreshAccounts()}
+function renderExpanded(){const lb=document.getElementById('leaderboard');if(!lb)return;persistAccounts();lb.replaceChildren();Object.entries(accounts).map(([name,a])=>({name,score:safeParseBig(a.phuocDuc)})).sort((a,b)=>a.score>b.score?-1:1).slice(0,10).forEach((r,i)=>{const d=document.createElement('div');d.className='mini-row';d.textContent=(['🥇','🥈','🥉'][i]||'🏅')+' '+r.name+' · '+fmt(r.score);lb.append(d)});
+document.getElementById('treasure').textContent='Mảnh kho báu: '+fmt(phuocDuc/10000n)+' · Có thể mở bằng 100.000 Phước';
+const done=daily.missions||[];document.getElementById('mission-count').textContent=done.length+'/100 nhiệm vụ đã xác nhận';const lib=document.getElementById('mission-library');lib.replaceChildren();missionLibrary.forEach((m,i)=>{const row=document.createElement('div');row.className='mini-row';const b=document.createElement('button');b.className='btn';b.textContent=done.includes(m.id)?'✓':'Nhận';b.disabled=done.includes(m.id);b.onclick=()=>completeMission(m);row.append(document.createTextNode((i+1)+'. '+m.name+' '),b);lib.append(row)});
+const realms=document.getElementById('realm-map');realms.replaceChildren();REALMS.forEach((r,i)=>{const e=document.createElement('span');e.className='realm '+(phuocDuc>=BigInt(i)*100000000n?'unlocked':'');e.textContent=(i+1)+'. '+r;realms.append(e)});
+const badges=document.getElementById('badges');badges.replaceChildren();[['🌱','Khởi đầu',0n],['🌼','Thiện tâm',10000n],['🪷','Tịnh tâm',1000000n],['🏯','Bồ đề',100000000n],['✨','Vô lượng',1000000000000n]].forEach(([ic,n,v])=>{const e=document.createElement('span');e.className='realm '+(phuocDuc>=v?'unlocked':'');e.textContent=ic+' '+n;badges.append(e)});
+const level=calculateLevel10000();document.getElementById('rank-progress').textContent='Cấp bậc '+level.toLocaleString('vi-VN')+'/10.000';document.getElementById('rank-progress-bar').style.width=(level/100)+'%';
+const gift=document.getElementById('gift-btn');gift.disabled=daily.gift===today();gift.textContent=gift.disabled?'✓ Đã nhận hôm nay':'Nhận quà +5.000';document.getElementById('gift-status').textContent=gift.disabled?'Bạn đã nhận quà hôm nay.':'Phần quà đang chờ bạn.';const wheel=document.getElementById('wheel-btn');wheel.disabled=daily.wheel===today();wheel.textContent=wheel.disabled?'✓ Đã quay hôm nay':'Quay may mắn';
+renderChart();refreshAccounts()}
+function completeMission(m){daily.missions=daily.missions||[];if(daily.missions.includes(m.id))return;if(!confirm('Bạn xác nhận đã hoàn thành nhiệm vụ thiện nguyện này?'))return;daily.missions.push(m.id);phuocDuc=phuocDuc+m.reward>MAX_PHUOC?MAX_PHUOC:phuocDuc+m.reward;addHistory('Nhiệm vụ: '+m.name,m.reward,'good');updateUI()}
+function claimDailyGift(){if(daily.gift===today())return toast('Đã nhận quà hôm nay');daily.gift=today();changePhuoc(5000n,'Quà tặng hằng ngày')}
+function spinWheel(){if(daily.wheel===today())return toast('Đã quay hôm nay');daily.wheel=today();const prize=[500n,1000n,2000n,5000n,10000n,20000n][Math.floor(Math.random()*6)];changePhuoc(prize,'Vòng quay may mắn');document.getElementById('wheel-result').textContent='Bạn nhận được '+fmt(prize)+' Phước!'}
+function openTreasure(){if(phuocDuc<100000n)return toast('Chưa đủ 100.000 Phước');if(!confirm('Dùng 100.000 Phước mở kho báu?'))return;phuocDuc-=100000n;const reward=BigInt(1000+Math.floor(Math.random()*9001));ownedPhep+=reward;addHistory('Mở kho báu phép thuật',-100000n,'shop');updateUI();toast('Kho báu ban tặng '+fmt(reward)+' Phép Phật')}
+function enableNotifications(){if(!('Notification'in window)){toast('Trình duyệt không hỗ trợ thông báo');return}Notification.requestPermission().then(p=>{document.getElementById('notify-status').textContent=p==='granted'?'Đã bật thông báo trên trình duyệt.':'Bạn chưa cấp quyền thông báo';if(p==='granted')new Notification('Tích Phước Cực Lạc',{body:'Chúc bạn một ngày an lành. Hãy thực hiện một việc thiện 🌸'})})}
+function renderChart(){const c=document.getElementById('growth-chart');if(!c)return;const x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);x.strokeStyle='#ffffff20';for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,h*i/5);x.lineTo(w,h*i/5);x.stroke()}const a=history.slice(0,30).reverse().map(v=>Number(safeParseBig(v.amount)));if(!a.length){x.fillStyle='#c9bdd8';x.fillText('Chưa có giao dịch để vẽ biểu đồ',20,35);return}let sum=0;const vals=a.map(v=>sum+=v),max=Math.max(1,...vals),min=Math.min(0,...vals);x.strokeStyle='#ffd978';x.lineWidth=4;x.beginPath();vals.forEach((v,i)=>{const px=20+i*(w-40)/Math.max(1,vals.length-1),py=h-20-(v-min)/(max-min||1)*(h-40);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
+const baseRenderHistory=renderHistory;
+renderHistory=function(){const root=document.getElementById('history-list');if(!root)return;root.replaceChildren();const mode=document.getElementById('history-period')?.value||'all',picked=document.getElementById('history-date')?.value||'',now=new Date();const rows=history.filter(h=>{const d=new Date(h.time);if(picked&&d.toLocaleDateString('en-CA')!==picked)return false;if(mode==='day'&&d.toDateString()!==now.toDateString())return false;if(mode==='month'&&(d.getMonth()!==now.getMonth()||d.getFullYear()!==now.getFullYear()))return false;if(mode==='year'&&d.getFullYear()!==now.getFullYear())return false;return true});if(!rows.length){root.innerHTML='<div class="empty">Không có giao dịch trong khoảng thời gian này.</div>';return}rows.forEach(h=>{const row=document.createElement('div');row.className='history-row';const left=document.createElement('div');left.textContent=h.label;const sm=document.createElement('small');sm.textContent=h.time;left.append(sm);const right=document.createElement('strong');right.className=Number(h.amount)>=0?'positive':'negative';right.textContent=(Number(h.amount)>0?'+':'')+fmt(safeParseBig(h.amount));row.append(left,right);root.append(row)})};
+const previousUpdate=updateUI;updateUI=function(){previousUpdate();renderExpanded();};
 
-    // Chuyển Tab
-    function switchTab(tabId, btn) {
-        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-        document.getElementById(tabId).classList.add('active');
-        btn.classList.add('active');
-    }
-
-    // Reset dữ liệu
-    function resetData() {
-        if (confirm("Bạn có chắc chắn muốn reset lại Ống phước đức về 0?")) {
-            phuocDuc = 0n;
-            ownedPhep = 0n;
-            updateUI();
-        }
-    }
-
-    // Khởi tạo danh sách 20 Việc Thiện
-    const goodTab = document.getElementById('good-tab');
-    thienList.forEach(item => {
-        goodTab.innerHTML += `
-            <div class="item good-item">
-                <div class="item-info">
-                    <span class="item-name">${item.name}</span>
-                    <span class="item-sub">+${item.point.toLocaleString('vi-VN')} Phước</span>
-                </div>
-                <button class="action-btn btn-good" onclick="changePhuoc(${item.point}n)">+ Tích Phước</button>
-            </div>`;
-    });
-
-    // Khởi tạo danh sách 20 Việc Ác
-    const badTab = document.getElementById('bad-tab');
-    acList.forEach(item => {
-        badTab.innerHTML += `
-            <div class="item bad-item">
-                <div class="item-info">
-                    <span class="item-name">${item.name}</span>
-                    <span class="item-sub">-${item.point.toLocaleString('vi-VN')} Phước</span>
-                </div>
-                <button class="action-btn btn-bad" onclick="changePhuoc(-${item.point}n)">- Trừ Phước</button>
-            </div>`;
-    });
-
-    // Khởi tạo danh sách Shop
-    const shopTab = document.getElementById('shop-tab');
-    shopList.forEach(item => {
-        shopTab.innerHTML += `
-            <div class="item shop-item">
-                <div class="item-info">
-                    <span class="item-name">${item.name}</span>
-                    <span class="item-sub">Giá: ${item.price.toLocaleString('vi-VN')} Phước (+${item.phep.toLocaleString('vi-VN')} Phép)</span>
-                </div>
-                <button class="action-btn btn-shop" onclick="buyPhep(${item.price}n, ${item.phep}n)">🛒 Mua</button>
-            </div>`;
-    });
-
-    // Chạy lần đầu
-    updateUI();
+initAccounts();loadData();renderList('good');renderList('bad');renderList('shop');updateUI();
 </script>
-
 </body>
 </html>
