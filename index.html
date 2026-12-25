@@ -34,7 +34,7 @@
 <section id="bad" class="panel tab hidden"><h3>⚖️ Việc cần tránh <span class="badge" id="badCount">111 mục</span></h3><p class="muted">Nếu lỡ thực hiện, chọn nút ghi nhận để trừ điểm theo mức độ. Đây là công cụ tự nhắc nhở, không phải phán xét người khác.</p><div class="tier-guide"><div><b>⚠️ Chơi nhỏ</b><small>−10 đến −50 Phước</small></div><div><b>⚠️ Vừa</b><small>−100 đến −200 Phước</small></div><div><b>⛔ Nặng</b><small>−500 đến −1.000 Phước</small></div><div><b>🚨 Chơi lớn</b><small>−2.000 đến −20.000 Phước</small></div><div><b>🚨 Chơi Hết Lớn</b><small>−200.000 Phước</small></div></div><input class="search" placeholder="Tìm nội dung..." oninput="filterItems('badlist',this.value)"><div id="badlist" class="items"></div></section>
 <section id="shop" class="panel tab hidden"><h3>🛍️ Shop vật phẩm Cực Lạc</h3><p class="muted">Dùng Phép quy đổi từ điểm Phước để mở vật phẩm sưu tầm.</p><div id="shoplist" class="items"></div></section>
 <section id="history" class="panel tab hidden"><h3>📜 Nhật ký công đức</h3><div class="actions" style="margin-bottom:10px"><button class="secondary" onclick="backup()">💾 Xuất nhật ký</button><button class="danger" onclick="clearHistory()">Xóa lịch sử</button></div><div id="historylist" class="history"></div></section>
-<section id="daily" class="panel tab hidden"><h3>🎁 Quà tặng mỗi ngày</h3><p>Nhận quà đăng nhập một lần mỗi ngày.</p><div class="item"><div><b>🌸 Lộc Sen An Lành</b><small>+5.000 Phước · Mỗi ngày một lần</small></div><button onclick="dailyGift()">Nhận quà</button></div><div class="item" style="margin-top:9px"><div><b>🔥 Vòng quay may mắn</b><small>Một lượt quay mỗi ngày · Phần thưởng ngẫu nhiên</small></div><button onclick="spin()">Quay ngay</button></div></section>
+<section id="daily" class="panel tab hidden"><h3>🎁 Quà tặng mỗi ngày</h3><p>Nhận quà đăng nhập một lần mỗi ngày.</p><div class="item" style="margin-top:9px"><div><b>🍀 Vòng quay may mắn Nhân Phẩm</b><small>Mỗi ngày tối đa 5 lượt · Thưởng nền 1–50 Phước (100%); cơ hội nâng thưởng: 60 Phước (50%), 90 Phước (20%), 100 Phước (5%). Nếu trúng nhiều mức, nhận mức cao nhất.</small><small id="spinDailyStatus">Hôm nay còn 5/5 lượt quay</small></div><button id="spinButton" onclick="spin()">Quay ngay</button></div></section>
 <section class="section cols"><div class="panel"><h3>🏆 Cột mốc tu tập</h3><div id="milestones" class="history"></div></div><div class="panel"><h3>👤 Hồ sơ từng cá nhân</h3><p class="muted">Nhập thông tin cá nhân và nơi cư trú. Quốc gia có danh sách 195 quốc gia/vùng quan sát viên theo danh mục quốc tế.</p><div class="profile-grid"><label class="profile-field profile-country">Chọn hồ sơ cá nhân<select id="profileSelect" onchange="switchProfile(this.value)"><option value="">Hồ sơ hiện tại</option></select></label><label class="profile-field">Tên của cá nhân<input id="player" placeholder="Nhập họ và tên" maxlength="80" autocomplete="name"></label><label class="profile-field">Ấp / Khu phố<input id="profileHamlet" placeholder="Nhập ấp hoặc khu phố" maxlength="100"></label><label class="profile-field">Xã / Phường<input id="profileCommune" placeholder="Nhập xã hoặc phường" maxlength="100"></label><label class="profile-field">Tỉnh / Thành phố<input id="profileProvince" placeholder="Nhập tỉnh hoặc thành phố" maxlength="100"></label><label class="profile-field profile-country">Quốc gia (195 lựa chọn)<select id="profileCountry"></select></label></div><div class="actions" style="margin-top:12px"><button onclick="saveProfile()">Lưu hồ sơ</button><button class="secondary" onclick="newProfile()">＋ Thêm cá nhân</button><button class="secondary" onclick="backup()">Sao lưu JSON</button><button class="danger" onclick="resetAll()">Đặt lại dữ liệu</button></div><div class="section" style="margin-top:18px"><h3>🌱 <span id="profileGoodTitle">111</span> việc thiện của cá nhân</h3><p class="muted">Danh sách riêng theo hồ sơ đang chọn. Ghi nhận việc đã làm để cộng điểm và lưu tiến độ.</p><div class="progress"><i id="profileGoodBar"></i></div><div class="muted" id="profileGoodProgress">0 / 101 việc đã ghi nhận</div><input class="search" placeholder="Tìm trong danh sách việc thiện..." oninput="filterItems('profileGoodList',this.value)"><div id="profileGoodList" class="items"></div></div><div class="section" style="margin-top:22px"><h3>⚖️ <span id="profileBadTitle">111</span> việc cần tránh của cá nhân</h3><p class="muted">Danh sách nhắc nhở riêng theo hồ sơ. Ghi nhận khi lỡ thực hiện để tự đánh giá và trừ điểm.</p><div class="progress"><i id="profileBadBar"></i></div><div class="muted" id="profileBadProgress">0 / 101 việc đã ghi nhận</div>
 <div class="section" style="margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:14px">
  <h3>☸️ Xét điểm &amp; phẩm vị Cõi Phật</h3>
@@ -380,7 +380,7 @@ function render(){document.getElementById("points").textContent=fmt(data.points)
 [50000000000,"Vô Cực"],
 [100000000000,"Viên Mãn"]
 ];
-document.getElementById("milestones").innerHTML=milestones.map(([v,name])=>`<div>${data.points>=v?"✅":"🔒"} ${fmt(v)} Phước – ${name}</div>`).join("");document.getElementById("player").value=data.profile.name||data.name||"";document.getElementById("profileHamlet").value=data.profile.hamlet||"";document.getElementById("profileCommune").value=data.profile.commune||"";document.getElementById("profileProvince").value=data.profile.province||"";document.getElementById("profileCountry").value=data.profile.country||"Việt Nam";if(typeof renderShop==="function")renderShop();if(typeof renderProfileTasks==="function")renderProfileTasks();if(typeof renderProfileSelect==="function")renderProfileSelect();if(typeof renderMeritReview==="function")renderMeritReview()}
+document.getElementById("milestones").innerHTML=milestones.map(([v,name])=>`<div>${data.points>=v?"✅":"🔒"} ${fmt(v)} Phước – ${name}</div>`).join("");document.getElementById("player").value=data.profile.name||data.name||"";document.getElementById("profileHamlet").value=data.profile.hamlet||"";document.getElementById("profileCommune").value=data.profile.commune||"";document.getElementById("profileProvince").value=data.profile.province||"";document.getElementById("profileCountry").value=data.profile.country||"Việt Nam";if(typeof renderShop==="function")renderShop();if(typeof renderProfileTasks==="function")renderProfileTasks();if(typeof renderProfileSelect==="function")renderProfileSelect();if(typeof renderMeritReview==="function")renderMeritReview();if(typeof renderSpinStatus==="function")renderSpinStatus()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function makeList(id,arr,isGood){
  document.getElementById(id).innerHTML=arr.map((v,i)=>{
@@ -417,8 +417,35 @@ function buy(i){
  data.points=points-cost;data.owned.push(g[1]);log("Mua / đổi "+g[1],-cost);
  save();alert("Mua / đổi thành công! "+g[1]+" đã được thêm vào bộ sưu tập.");
 }
-function dailyGift(){let d=new Date().toLocaleDateString("en-CA");if(data.lastGift===d)return alert("Bạn đã nhận quà hôm nay rồi nhé!");data.lastGift=d;add(5000,"Quà tặng mỗi ngày");alert("Bạn nhận được 5.000 Phước 🌸")}
-function spin(){let d=new Date().toLocaleDateString("en-CA");if(data.lastSpin===d)return alert("Bạn đã quay hôm nay rồi!");data.lastSpin=d;let prize=[500,1000,2000,5000,10000][Math.floor(Math.random()*5)];add(prize,"Vòng quay may mắn");alert("Chúc mừng! Bạn nhận "+fmt(prize)+" Phước 🎉")}
+function spin(){
+ const d=new Date().toLocaleDateString("en-CA");
+ if(data.spinDate!==d){data.spinDate=d;data.spinCount=0;}
+ data.spinCount=Number(data.spinCount)||0;
+ if(data.spinCount>=5){alert("Bạn đã sử dụng hết 5 lượt quay hôm nay. Hãy quay lại vào ngày mai nhé!");renderSpinStatus();return;}
+ // Mọi lượt đều có thưởng nền 1–50 Phước. Các lần kiểm tra độc lập
+ // có thể nâng phần thưởng; nếu trúng nhiều mức thì lấy mức cao nhất.
+ let prize=1+Math.floor(Math.random()*50);
+ const hit60=Math.random()<0.50;
+ const hit90=Math.random()<0.20;
+ const hit100=Math.random()<0.05;
+ if(hit60)prize=60;
+ if(hit90)prize=90;
+ if(hit100)prize=100;
+ data.spinCount+=1;
+ add(prize,"Vòng quay may mắn Nhân Phẩm");
+ renderSpinStatus();
+ alert("🍀 Lượt "+data.spinCount+"/5 · Chúc mừng! Bạn nhận "+fmt(prize)+" Phước.");
+}
+function renderSpinStatus(){
+ const d=new Date().toLocaleDateString("en-CA");
+ if(data.spinDate!==d){data.spinDate=d;data.spinCount=0;}
+ data.spinCount=Number(data.spinCount)||0;
+ const remaining=Math.max(0,5-data.spinCount);
+ const status=document.getElementById("spinDailyStatus");
+ const button=document.getElementById("spinButton");
+ if(status)status.textContent="Hôm nay còn "+remaining+"/5 lượt quay";
+ if(button){button.disabled=remaining===0;button.textContent=remaining===0?"Đã hết lượt hôm nay":"Quay ngay";}
+}
 function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tich-phuoc-cuc-lac-backup.json";a.click();URL.revokeObjectURL(a.href)}
 function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(typeof d.points!=="number"||!Array.isArray(d.history)||!Array.isArray(d.owned))throw 0;data=d;save();alert("Khôi phục dữ liệu thành công.")}catch{alert("Tệp sao lưu không hợp lệ.")}};r.readAsText(f)}
 function clearHistory(){if(confirm("Xóa toàn bộ nhật ký?")){data.history=[];save()}}
