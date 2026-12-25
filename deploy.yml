@@ -1,37 +1,41 @@
-Tên: Triển khai lên GitHub Pages
+name: Deploy to GitHub Pages
 
-trên:
-  đẩy:
-    nhánh: ["chính"]
+on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
-quyền:
-  nội dung: đọc
-  trang: viết
-  id-token: ghi
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-đồng thời:
-  nhóm: "github-pages"
-  hủy đang tiến hành: đúng
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
-việc làm:
-  triển khai:
-    môi trường:
-      Tên: github-pages
-      URL: ${{ steps.deployment.outputs.page_url }}
-    chạy trên: ubuntu-latest
-    các bước:
-      - tên: Checkout
-        sử dụng: actions/checkout@v4
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - Tên: Cấu hình GitHub Pages
-        sử dụng: actions/configure-pages@v5
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
-      - Tên: Trang web tải lên
-        sử dụng: actions/upload-pages-artifact@v3
-        với:
-          đường dẫn: "."
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
 
-      - tên: Triển khai
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
         id: deployment
-        sử dụng: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v4
