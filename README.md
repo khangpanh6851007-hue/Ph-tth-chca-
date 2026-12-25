@@ -1,64 +1,28 @@
-# Sổ Tích Phước Cực Lạc & Shop Phép Phật — Mega Ultra 2026
+# Tích Phước Cực Lạc
 
-Phiên bản website nâng cấp Mega Ultra 2026, tối ưu giao diện responsive cho máy tính và điện thoại.
+Website tĩnh tiếng Việt ghi nhận việc thiện, nhắc nhở những việc cần tránh và theo dõi điểm Phước trên trình duyệt.
 
-## Tính năng chính
+## Tính năng
 
-- Giữ các nhóm dữ liệu gốc: 20 việc thiện, 20 việc ác và 20 vật phẩm cửa hàng.
-- Hệ thống điểm Phước dùng `BigInt` để xử lý số lớn.
-- Lưu tiến trình trên trình duyệt bằng `localStorage`.
-- Hồ sơ người chơi, lịch sử hoạt động, nhiệm vụ, cấp bậc và bảng thành tích.
-- Rương kho báu, vòng quay may mắn, quà hằng ngày, huy hiệu và bản đồ cảnh giới.
-- Danh mục kho báu mở rộng, hệ thống cấp bậc và nhiệm vụ dài hạn.
-- Sao lưu/khôi phục dữ liệu người chơi.
-- Có phần tích hợp Supabase để đăng nhập và đồng bộ hồ sơ (cần tự cấu hình).
+- Ghi nhận việc thiện và cộng điểm Phước.
+- Ghi nhận việc cần tránh và trừ điểm theo mức độ.
+- Theo dõi cấp độ, vật phẩm, nhật ký và quà tặng mỗi ngày.
+- Quản lý hồ sơ cá nhân.
+- Sao lưu và khôi phục dữ liệu JSON.
 
-## Chạy thử
+## Chạy website
 
-1. Đặt file trang web chính ở thư mục gốc repository và đặt tên `index.html`.
-2. Mở `index.html` bằng trình duyệt để dùng các tính năng chạy cục bộ.
-3. Để triển khai website, đẩy repository lên GitHub và bật GitHub Pages theo hướng dẫn bên dưới.
+1. Đặt file HTML của website tại thư mục gốc repository và đổi tên thành `index.html`.
+2. Giữ file `README.md` ở thư mục gốc.
+3. Đặt workflow `deploy.yml` tại `.github/workflows/deploy.yml`.
+4. Đẩy các thay đổi lên nhánh `main`.
 
-## Cấu hình Supabase (tùy chọn)
+## Bật GitHub Pages
 
-Các tính năng đăng nhập/đồng bộ đám mây cần một dự án Supabase riêng:
+Trong repository GitHub, vào **Settings → Pages → Build and deployment** và chọn **GitHub Actions**. Sau khi workflow chạy thành công, website sẽ được xuất bản tại địa chỉ GitHub Pages của repository.
 
-1. Tạo dự án tại https://supabase.com/.
-2. Mở SQL Editor và chạy nội dung file `supabase_setup.sql` đi kèm gói dự án.
-3. Trong phần cấu hình Supabase của website, nhập Project URL và anon/public key.
-4. Không đưa `service_role` key vào mã HTML hoặc repository công khai.
+## Lưu ý dữ liệu
 
-**Lưu ý bảo mật:** điểm số được tính ở phía trình duyệt có thể bị chỉnh sửa. Nếu triển khai bảng xếp hạng công khai hoặc phần thưởng có giá trị, cần chuyển logic xác thực điểm sang backend/Edge Function hoặc RPC có kiểm tra quyền. Không xem dữ liệu điểm từ trình duyệt là dữ liệu chống gian lận.
+Dữ liệu hồ sơ và tiến độ được lưu trong bộ nhớ trình duyệt của thiết bị đang sử dụng. Dữ liệu này không tự đồng bộ giữa các thiết bị hoặc trình duyệt. Hãy dùng chức năng sao lưu định kỳ.
 
-## Triển khai GitHub Pages
-
-Workflow tại `.github/workflows/deploy.yml` sẽ tự động build và triển khai nội dung repository lên GitHub Pages khi:
-
-- Có push lên nhánh `main`; hoặc
-- Chạy thủ công trong tab **Actions**.
-
-Các bước:
-
-1. Tạo repository GitHub và đưa `index.html` cùng các file cần thiết vào nhánh `main`.
-2. Vào **Settings → Pages**.
-3. Trong **Build and deployment**, chọn **Source: GitHub Actions**.
-4. Push thay đổi lên `main` hoặc chạy workflow thủ công tại **Actions**.
-5. Sau khi workflow hoàn tất, mở URL GitHub Pages hiển thị trong phần **Settings → Pages**.
-
-## Cấu trúc repository gợi ý
-
-```text
-.
-├── index.html
-├── README.md
-├── supabase_setup.sql       # chỉ cần nếu bật Supabase
-└── .github/
-    └── workflows/
-        └── deploy.yml
-```
-
-## Ghi chú
-
-- Nếu chỉ dùng tính năng cục bộ, không cần Supabase.
-- Dữ liệu `localStorage` nằm trên trình duyệt/thiết bị đang sử dụng; xóa dữ liệu trình duyệt có thể làm mất tiến trình nếu chưa sao lưu.
-- Đây là ứng dụng web tĩnh; workflow GitHub Pages không cần bước cài dependency hay build framework.
+Ứng dụng phục vụ mục đích giải trí và tự nhắc nhở sống tích cực. Điểm số và vật phẩm không đại diện cho công đức hay kết quả tôn giáo ngoài đời thực.
