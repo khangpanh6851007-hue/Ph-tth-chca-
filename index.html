@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b28"><title>Tích Phước Cực Lạc · 111 việc thiện · 111 việc cần tránh</title>
+<style>
+:root{--bg:#0b1420;--panel:#142334;--panel2:#192d40;--gold:#f3cf83;--mint:#8fe0c1;--muted:#9fb1bf;--line:#ffffff17;--red:#e99b9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#38516a 0,#101c2b 42%,#09111b 100%);color:#f6f2e9;font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #e6c77b55;background:linear-gradient(135deg,#f2d18e,#c99b52);color:#17202a;font-weight:800;padding:11px 15px;border-radius:13px}button.secondary{background:#20364b;color:#e8edf0;border-color:var(--line)}button.danger{background:#472a32;color:#ffd9d9;border-color:#a85c65}button:active{transform:scale(.98)}.wrap{max-width:1120px;margin:auto;padding:22px 16px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.lotus{font-size:35px;filter:drop-shadow(0 0 12px #f1d28a88)}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:11px;font-weight:800}.brand h1{font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:.5px}.sub{color:var(--muted);margin:4px 0 0}.pill{border:1px solid #e8c77b55;border-radius:99px;padding:7px 12px;color:var(--gold);font-size:12px}.hero{margin:22px 0;padding:28px;border:1px solid #e8ca8150;border-radius:25px;background:linear-gradient(120deg,#1b3444ee,#19283aee 60%,#3d2b35cc);box-shadow:0 18px 50px #0004;position:relative;overflow:hidden}.hero:after{content:"☸";position:absolute;right:22px;top:-40px;font-size:180px;color:#f4d99510}.hero h2{font-size:clamp(22px,4vw,32px);margin:0 0 8px;color:var(--gold)}.hero p{max-width:680px;color:#d4e0e5;margin:0 0 18px}.actions{display:flex;gap:9px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:14px 0}.stat,.panel{background:linear-gradient(145deg,#182b3e,#122132);border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 10px 25px #0002}.stat small{color:var(--muted);display:block}.stat strong{display:block;color:var(--gold);font-size:clamp(20px,3vw,28px);margin:5px 0;overflow-wrap:anywhere}.stat span{color:var(--muted);font-size:12px}.section{margin-top:20px}.section h3{font-size:18px;margin:0 0 12px;color:var(--gold)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.progress{height:9px;background:#ffffff16;border-radius:99px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#75d6b4,#f2d18e);border-radius:99px}.muted{color:var(--muted)}.items{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px;border:1px solid var(--line);border-radius:13px;background:#ffffff06}.item b{font-size:14px}.item small{display:block;color:var(--muted)}.item button{padding:8px 10px;white-space:nowrap}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button.active{background:var(--gold)}input,select{background:#0d1a28;border:1px solid var(--line);color:#f4f1e9;border-radius:11px;padding:11px;width:100%;outline:none}.search{margin-bottom:12px}.history{max-height:280px;overflow:auto}.history div{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.led-banner{margin:16px 0;padding:13px 12px;border:1px solid #f4c96b88;border-radius:14px;background:linear-gradient(90deg,#160f1b,#26182a,#111d2b);box-shadow:0 0 18px #f4bd4b25,inset 0 0 16px #f4bd4b12;overflow:hidden}
+.led-label{display:block;text-align:center;color:#ffdf8a;font-size:10px;letter-spacing:3px;font-weight:900;margin-bottom:7px;text-shadow:0 0 8px #ffb52e}
+.led-track{overflow:hidden;white-space:nowrap}
+.led-text{display:inline-block;min-width:100%;color:#ffe7a3;font-weight:900;letter-spacing:2px;font-size:clamp(14px,2.5vw,19px);text-shadow:0 0 4px #ffcf68,0 0 10px #ff9e28,0 0 20px #ff8c1a;animation:ledScroll 18s linear infinite}
+@keyframes ledScroll{0%{transform:translateX(100%)}100%{transform:translateX(-110%)}}
+.led-dates{text-align:center;color:#aee9d4;font-size:11px;letter-spacing:1px;margin-top:7px;text-shadow:0 0 8px #54d9ae}
+.led-status{color:#ffe28e;font-weight:800}
+@media(prefers-reduced-motion:reduce){.led-text{animation:none;white-space:normal}}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.profile-field{display:block;color:var(--muted);font-size:13px;font-weight:700}.profile-field input,.profile-field select{display:block;margin-top:5px;color:#f4f1e9}.profile-country{grid-column:1/-1}@media(max-width:520px){.profile-grid{grid-template-columns:1fr}.profile-country{grid-column:auto}}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}.hidden{display:none}.badge{display:inline-block;border:1px solid #e8c77b55;border-radius:99px;padding:4px 9px;color:var(--gold);font-size:11px}.notice{font-size:12px;color:var(--muted);border-left:3px solid var(--gold);padding-left:12px;margin-top:18px}.tier-guide{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 15px}.tier-guide div{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:9px}.tier-guide b{display:block;color:var(--gold);font-size:13px}.tier-guide small{color:var(--muted)}.item .score{display:block;font-weight:900;color:var(--mint);font-size:12px;margin-top:3px}.item .score.penalty{color:var(--red)}.item .item-actions{display:flex;align-items:center;gap:6px}.item .item-actions button{font-size:12px;padding:8px 10px}
+@media(max-width:760px){.tier-guide{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.hero{padding:22px 18px}.items{grid-template-columns:1fr}.wrap{padding:16px 12px 50px}.top .pill{display:none}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="lotus">🪷</div><div><div class="eyebrow">HÀNH TRÌNH SỐNG LÀNH · ULTIMATE EDITION</div><h1>TÍCH PHƯỚC CỰC LẠC</h1><p class="sub">Ghi nhận việc tốt · Nuôi dưỡng lòng từ · Mỗi ngày một thiện niệm</p></div></div><span class="pill">✦ PHIÊN BẢN 2026 ✦</span></header>
+<div class="led-banner" role="status" aria-label="Thông báo sự kiện">
+  <span class="led-label">✦ THÔNG BÁO ĐÈN LED ✦</span>
+  <div class="led-track"><span class="led-text">🪷 TÍCH PHƯỚC CỰC LẠC ✦ SỰ KIỆN ĐẶC BIỆT ✦ GIEO VIỆC LÀNH — TÍCH ĐIỂM PHƯỚC ✦ TỪ 25/12/2026 ĐẾN 31/12/2027 ✦ 🪷</span></div>
+  <div class="led-dates">THỜI GIAN: 25/12/2026 – 31/12/2027 · <span class="led-status" id="eventStatus">ĐANG CẬP NHẬT</span></div>
+</div>
+
+<section class="hero"><div class="eyebrow">AN NHIÊN TỪ NHỮNG ĐIỀU NHỎ BÉ</div><h2>Gieo một việc lành, thắp một đóa sen 🌸</h2><p>Mỗi hành động tử tế là một lời nhắc để sống chậm, biết ơn và quan tâm đến mọi người. Hãy bắt đầu hành trình của bạn ngay hôm nay.</p><div class="actions"><button onclick="add(100)">＋ Tích 100 Phước</button><button class="secondary" onclick="showTab('good')">🌱 Việc thiện</button><button class="secondary" onclick="backup()">⇧ Sao lưu dữ liệu</button><button class="secondary" onclick="document.getElementById('restore').click()">⇩ Khôi phục</button><input id="restore" type="file" accept="application/json" class="hidden" onchange="restoreData(event)"></div></section>
+<div class="grid"><div class="stat"><small>🏺 ỐNG PHƯỚC ĐỨC</small><strong id="points">0</strong><span>Điểm Phước tích lũy</span></div><div class="stat"><small>✨ PHÉP PHẬT QUY ĐỔI</small><strong id="merit">0</strong><span>1.000 Phước = 1 Phép</span></div><div class="stat"><small>🛍️ PHÉP ĐÃ MUA</small><strong id="owned">0</strong><span>Vật phẩm đã sở hữu</span></div><div class="stat"><small>📜 GIAO DỊCH</small><strong id="tx">0</strong><span>Lịch sử hoạt động</span></div></div>
+<section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="badge" id="rank">🌱 Sơ Tâm</span><h3 style="margin:9px 0 0">Hành trình tu tập của bạn</h3><div class="muted" id="rankhint">Hãy tiếp tục gieo việc lành</div></div><div class="muted" id="level">Cấp 1 / 100</div></div><div class="progress"><i id="bar"></i></div><div class="muted" id="next">Còn 100 Phước để đạt cấp tiếp theo</div></section>
+<nav class="tabs"><button class="active" data-tab="good" onclick="showTab('good')">🌱 Việc thiện</button><button data-tab="bad" class="secondary" onclick="showTab('bad')">⚖️ Việc cần tránh</button><button data-tab="shop" class="secondary" onclick="showTab('shop')">🛍️ Shop</button><button data-tab="history" class="secondary" onclick="showTab('history')">📜 Nhật ký</button><button data-tab="daily" class="secondary" onclick="showTab('daily')">🎁 Mỗi ngày</button></nav>
+<section id="good" class="panel tab"><h3>🌱 Việc thiện nên thực hành <span class="badge" id="goodCount">100 mục</span></h3><p class="muted">Chọn việc bạn đã thực hiện để cộng điểm theo mức độ từ việc nhỏ đến việc chơi lớn.</p><div class="tier-guide"><div><b>🌱 Việc nhỏ</b><small>+10 đến +50 Phước</small></div><div><b>🌿 Việc vừa</b><small>+100 đến +200 Phước</small></div><div><b>🌳 Việc lớn</b><small>+500 đến +1.000 Phước</small></div><div><b>Chơi lớn</b><small>+2.000 đến +10.000 Phước</small></div></div><input class="search" placeholder="Tìm việc thiện..." oninput="filterItems('goodlist',this.value)"><div id="goodlist" class="items"></div></section>
+<section id="bad" class="panel tab hidden"><h3>⚖️ Việc cần tránh <span class="badge" id="badCount">111 mục</span></h3><p class="muted">Nếu lỡ thực hiện, chọn nút ghi nhận để trừ điểm theo mức độ. Đây là công cụ tự nhắc nhở, không phải phán xét người khác.</p><div class="tier-guide"><div><b>⚠️ Chơi nhỏ</b><small>−10 đến −50 Phước</small></div><div><b>⚠️ Vừa</b><small>−100 đến −200 Phước</small></div><div><b>⛔ Nặng</b><small>−500 đến −1.000 Phước</small></div><div><b>🚨 Chơi lớn</b><small>−2.000 đến −20.000 Phước</small></div></div><input class="search" placeholder="Tìm nội dung..." oninput="filterItems('badlist',this.value)"><div id="badlist" class="items"></div></section>
+<section id="shop" class="panel tab hidden"><h3>🛍️ Shop vật phẩm Cực Lạc</h3><p class="muted">Dùng Phép quy đổi từ điểm Phước để mở vật phẩm sưu tầm.</p><div id="shoplist" class="items"></div></section>
+<section id="history" class="panel tab hidden"><h3>📜 Nhật ký công đức</h3><div class="actions" style="margin-bottom:10px"><button class="secondary" onclick="backup()">💾 Xuất nhật ký</button><button class="danger" onclick="clearHistory()">Xóa lịch sử</button></div><div id="historylist" class="history"></div></section>
+<section id="daily" class="panel tab hidden"><h3>🎁 Quà tặng mỗi ngày</h3><p>Nhận quà đăng nhập một lần mỗi ngày.</p><div class="item"><div><b>🌸 Lộc Sen An Lành</b><small>+5.000 Phước · Mỗi ngày một lần</small></div><button onclick="dailyGift()">Nhận quà</button></div><div class="item" style="margin-top:9px"><div><b>🔥 Vòng quay may mắn</b><small>Một lượt quay mỗi ngày · Phần thưởng ngẫu nhiên</small></div><button onclick="spin()">Quay ngay</button></div></section>
+<section class="section cols"><div class="panel"><h3>🏆 Cột mốc tu tập</h3><div id="milestones" class="history"></div></div><div class="panel"><h3>👤 Hồ sơ từng cá nhân</h3><p class="muted">Nhập thông tin cá nhân và nơi cư trú. Quốc gia có danh sách 195 quốc gia/vùng quan sát viên theo danh mục quốc tế.</p><div class="profile-grid"><label class="profile-field profile-country">Chọn hồ sơ cá nhân<select id="profileSelect" onchange="switchProfile(this.value)"><option value="">Hồ sơ hiện tại</option></select></label><label class="profile-field">Tên của cá nhân<input id="player" placeholder="Nhập họ và tên" maxlength="80" autocomplete="name"></label><label class="profile-field">Ấp / Khu phố<input id="profileHamlet" placeholder="Nhập ấp hoặc khu phố" maxlength="100"></label><label class="profile-field">Xã / Phường<input id="profileCommune" placeholder="Nhập xã hoặc phường" maxlength="100"></label><label class="profile-field">Tỉnh / Thành phố<input id="profileProvince" placeholder="Nhập tỉnh hoặc thành phố" maxlength="100"></label><label class="profile-field profile-country">Quốc gia (195 lựa chọn)<select id="profileCountry"></select></label></div><div class="actions" style="margin-top:12px"><button onclick="saveProfile()">Lưu hồ sơ</button><button class="secondary" onclick="newProfile()">＋ Thêm cá nhân</button><button class="secondary" onclick="backup()">Sao lưu JSON</button><button class="danger" onclick="resetAll()">Đặt lại dữ liệu</button></div><div class="section" style="margin-top:18px"><h3>🌱 <span id="profileGoodTitle">111</span> việc thiện của cá nhân</h3><p class="muted">Danh sách riêng theo hồ sơ đang chọn. Ghi nhận việc đã làm để cộng điểm và lưu tiến độ.</p><div class="progress"><i id="profileGoodBar"></i></div><div class="muted" id="profileGoodProgress">0 / 101 việc đã ghi nhận</div><input class="search" placeholder="Tìm trong danh sách việc thiện..." oninput="filterItems('profileGoodList',this.value)"><div id="profileGoodList" class="items"></div></div><div class="section" style="margin-top:22px"><h3>⚖️ <span id="profileBadTitle">111</span> việc cần tránh của cá nhân</h3><p class="muted">Danh sách nhắc nhở riêng theo hồ sơ. Ghi nhận khi lỡ thực hiện để tự đánh giá và trừ điểm.</p><div class="progress"><i id="profileBadBar"></i></div><div class="muted" id="profileBadProgress">0 / 101 việc đã ghi nhận</div><input class="search" placeholder="Tìm trong danh sách việc cần tránh..." oninput="filterItems('profileBadList',this.value)"><div id="profileBadList" class="items"></div></div><p class="notice">Thông tin hồ sơ và tiến độ danh sách việc thiện và việc cần tránh được lưu trên trình duyệt của thiết bị này. Hãy sao lưu định kỳ để tránh mất dữ liệu khi đổi máy hoặc xóa dữ liệu trình duyệt.</p></div></section>
+<p class="notice">Ứng dụng mang tính giải trí và tự nhắc nhở sống tích cực. Điểm số, vật phẩm và phép quy đổi không đại diện cho công đức, nghi lễ hay kết quả tôn giáo ngoài đời thực.</p>
+<footer class="foot">🪷 TÍCH PHƯỚC CỰC LẠC · ULTIMATE 2026 · An nhiên trong từng việc thiện</footer>
+</main>
+<script>
+const good=[
+["Việc vừa","Giúp đỡ người gặp khó khăn",150],
+["Việc vừa","Hiếu kính cha mẹ, ông bà",150],
+["Việc nhỏ","Nói lời chân thành, tử tế",50],
+["Việc nhỏ","Nhường nhịn và lắng nghe",50],
+["Việc vừa","Chia sẻ kiến thức hữu ích",120],
+["Việc vừa","Bảo vệ môi trường",150],
+["Việc nhỏ","Nhặt rác nơi công cộng",30],
+["Việc vừa","Ủng hộ người yếu thế",180],
+["Việc vừa","Chăm sóc người thân",150],
+["Việc vừa","Cứu giúp động vật",150],
+["Việc vừa","Trung thực trong công việc",120],
+["Việc nhỏ","Biết ơn và nói lời cảm ơn",20],
+["Việc vừa","Tha thứ khi có thể",100],
+["Việc nhỏ","Giữ lời hứa",50],
+["Việc lớn","Ủng hộ việc thiện nguyện",500],
+["Việc vừa","Trồng và chăm sóc cây xanh",120],
+["Việc nhỏ","Động viên người buồn",40],
+["Việc vừa","Tôn trọng sự khác biệt",100],
+["Việc nhỏ","Tiết kiệm, không lãng phí",30],
+["Việc lớn","Dành thời gian giúp cộng đồng",500]
+];
+const bad=[
+["Nhẹ","Nói dối hoặc thất hứa",-50],
+["Nặng","Nóng giận, xúc phạm người khác",-500],
+["Vừa","Vô cảm trước khó khăn",-100],
+["Vừa","Gây tổn thương bằng lời nói",-150],
+["Nhẹ","Lãng phí thức ăn, tài nguyên",-50],
+["Vừa","Đố kỵ, ganh ghét",-100],
+["Vừa","Lan truyền tin chưa kiểm chứng",-180],
+["Nặng","Bắt nạt hoặc miệt thị",-500],
+["Vừa","Thiếu tôn trọng người thân",-150],
+["Nặng","Xả rác, phá hoại môi trường",-500],
+["Nặng","Lợi dụng lòng tin",-600],
+["Vừa","Trốn tránh trách nhiệm",-150],
+["Vừa","Ích kỷ, chỉ nghĩ cho mình",-100],
+["Nặng","Tham lam, chiếm phần không thuộc về mình",-500],
+["Vừa","Nuôi dưỡng thù hận",-150],
+["Vừa","Làm việc thiếu trung thực",-200],
+["Nhẹ","Phán xét người khác vội vàng",-50],
+["Vừa","Bỏ mặc lời hứa",-150],
+["Nhẹ","Coi thường sự giúp đỡ",-50],
+["Nặng","Lặp lại hành vi gây hại",-700]
+];
+
+// 50 nội dung bổ sung cho mỗi danh sách (tổng cộng 70 việc thiện và 70 việc cần tránh).
+good.push(
+["Việc nhỏ","Mỉm cười thân thiện với mọi người",10],
+["Việc nhỏ","Chào hỏi lễ phép",10],
+["Việc nhỏ","Dọn gọn chỗ ngồi sau khi sử dụng",15],
+["Việc nhỏ","Nhường lượt khi xếp hàng",15],
+["Việc nhỏ","Tắt đèn khi rời khỏi phòng",15],
+["Việc nhỏ","Cho người khác mượn vật dụng phù hợp",20],
+["Việc nhỏ","Chỉ đường cho người cần giúp",20],
+["Việc nhỏ","Tưới cây, chăm sóc cây xanh",20],
+["Việc nhỏ","Gửi lời hỏi thăm người thân",25],
+["Việc nhỏ","Xin lỗi khi mắc lỗi",30],
+["Việc nhỏ","Khen ngợi chân thành một người",30],
+["Việc nhỏ","Giữ gìn vệ sinh nơi làm việc",35],
+["Việc nhỏ","Chia sẻ tài liệu học tập hữu ích",40],
+["Việc nhỏ","Giúp việc nhà không cần nhắc",45],
+["Việc nhỏ","Dành thời gian chơi cùng trẻ nhỏ",50],
+["Việc vừa","Hỗ trợ bạn học hoặc đồng nghiệp hoàn thành việc khó",100],
+["Việc vừa","Nấu một bữa ăn cho người thân",100],
+["Việc vừa","Đưa người cần giúp đến nơi an toàn",120],
+["Việc vừa","Quyên góp sách vở còn tốt",120],
+["Việc vừa","Dạy miễn phí một kỹ năng cơ bản",130],
+["Việc vừa","Thăm hỏi người neo đơn",140],
+["Việc vừa","Tham gia dọn vệ sinh khu phố",150],
+["Việc vừa","Giúp người khuyết tật trong sinh hoạt phù hợp",150],
+["Việc vừa","Chia sẻ suất ăn cho người khó khăn",160],
+["Việc vừa","Hỗ trợ người mới hòa nhập môi trường",170],
+["Việc vừa","Sửa chữa đồ dùng giúp người khác",180],
+["Việc vừa","Ủng hộ sách cho thư viện cộng đồng",180],
+["Việc vừa","Tham gia hiến tặng tóc theo chương trình uy tín",190],
+["Việc vừa","Đóng góp ngày công cho hoạt động địa phương",200],
+["Việc vừa","Hỗ trợ học phí hoặc dụng cụ học tập",200],
+["Việc lớn","Tham gia đội tình nguyện thường xuyên",500],
+["Việc lớn","Tổ chức bữa ăn miễn phí có phối hợp",550],
+["Việc lớn","Hỗ trợ sửa nhà cho hộ khó khăn",600],
+["Việc lớn","Đồng hành phục hồi sau thiên tai",650],
+["Việc lớn","Tài trợ thiết bị học tập cho lớp học",700],
+["Việc lớn","Tham gia chương trình chăm sóc bệnh nhân",700],
+["Việc lớn","Xây dựng tủ sách dùng chung",750],
+["Việc lớn","Tổ chức lớp học kỹ năng miễn phí",800],
+["Việc lớn","Hỗ trợ sinh kế lâu dài cho hộ khó khăn",850],
+["Việc lớn","Tham gia trồng và chăm sóc rừng",900],
+["Việc lớn","Kết nối nguồn lực giúp người yếu thế",950],
+["Việc lớn","Duy trì bếp ăn hoặc điểm hỗ trợ cộng đồng",1000],
+["Chơi lớn","Xây dựng quỹ học bổng minh bạch, dài hạn",2000],
+["Chơi lớn","Tài trợ công trình nước sạch cho cộng đồng",2500],
+["Chơi lớn","Phát triển chương trình hỗ trợ người khuyết tật",3000],
+["Chơi lớn","Tổ chức chiến dịch cứu trợ quy mô lớn, minh bạch",3500],
+["Chơi lớn","Xây dựng không gian học tập miễn phí",4000],
+["Chơi lớn","Đầu tư dự án sinh kế bền vững cho nhiều hộ",4500],
+["Chơi lớn","Bảo trợ dài hạn chương trình chăm sóc trẻ em",5000],
+["Chơi lớn","Khởi tạo sáng kiến cộng đồng có tác động lâu dài",5000]
+);
+bad.push(
+["Nhẹ","Ngắt lời người khác liên tục",-10],
+["Nhẹ","Để đồ dùng chung bừa bộn",-10],
+["Nhẹ","Không giữ trật tự nơi công cộng",-15],
+["Nhẹ","Quên hoàn trả món đồ đã mượn",-15],
+["Nhẹ","Dùng điện thoại khi người khác đang chia sẻ",-20],
+["Nhẹ","Chen lấn khi xếp hàng",-20],
+["Nhẹ","Nói chuyện quá lớn nơi cần yên tĩnh",-20],
+["Nhẹ","Không phân loại rác khi có hướng dẫn",-25],
+["Nhẹ","Đùa cợt về khuyết điểm của người khác",-30],
+["Nhẹ","Thiếu kiên nhẫn khi được góp ý",-30],
+["Nhẹ","Không dọn vệ sinh sau khi sử dụng",-35],
+["Nhẹ","Đổ lỗi cho hoàn cảnh thay vì nhận phần sai",-40],
+["Nhẹ","Hứa giúp nhưng không phản hồi",-40],
+["Nhẹ","Lãng phí đồ dùng còn sử dụng tốt",-45],
+["Nhẹ","Thờ ơ khi có thể giúp một việc nhỏ an toàn",-50],
+["Vừa","Cố tình chiếm dụng thời gian của người khác",-100],
+["Vừa","Đổ lỗi cho đồng đội để tránh trách nhiệm",-100],
+["Vừa","Lấy công sức của người khác làm thành tích riêng",-120],
+["Vừa","Nói xấu sau lưng nhằm hạ uy tín",-120],
+["Vừa","Cố tình không hoàn trả tài sản đã mượn",-130],
+["Vừa","Gây mất đoàn kết trong tập thể",-140],
+["Vừa","Phân biệt đối xử trong sinh hoạt chung",-150],
+["Vừa","Ép buộc người khác làm điều họ không muốn",-150],
+["Vừa","Dùng lời hứa để thao túng người khác",-160],
+["Vừa","Chia sẻ thông tin riêng tư khi chưa được phép",-170],
+["Vừa","Gian lận trong học tập hoặc công việc",-180],
+["Vừa","Phớt lờ quy định an toàn chung",-180],
+["Vừa","Cố tình gây khó dễ cho người mới",-190],
+["Vừa","Chiếm dụng đóng góp chung không minh bạch",-200],
+["Vừa","Che giấu sai sót khiến người khác chịu thiệt",-200],
+["Nặng","Quấy rối hoặc đe dọa người khác",-500],
+["Nặng","Lừa lấy tiền hoặc tài sản của người khác",-550],
+["Nặng","Cố ý vu khống gây tổn hại danh dự",-600],
+["Nặng","Phá hoại công trình hoặc tài sản cộng đồng",-650],
+["Nặng","Ngược đãi người già, trẻ em hoặc người yếu thế",-700],
+["Nặng","Bóc lột sức lao động của người khác",-750],
+["Nặng","Cố ý phát tán dữ liệu riêng tư để hãm hại",-800],
+["Nặng","Gây nguy hiểm khi biết rõ hậu quả có thể xảy ra",-850],
+["Nặng","Lạm dụng quyền hạn để trục lợi",-900],
+["Nặng","Tổ chức bắt nạt hoặc cô lập một người",-1000],
+["Chơi lớn","Tổ chức lừa đảo gây thiệt hại cho nhiều người",-2000],
+["Chơi lớn","Chiếm đoạt nguồn quỹ thiện nguyện",-2500],
+["Chơi lớn","Tổ chức bóc lột hoặc cưỡng ép người khác",-3000],
+["Chơi lớn","Cố ý phá hoại nguồn nước hoặc hệ sinh thái",-3500],
+["Chơi lớn","Bao che hành vi xâm hại người yếu thế",-4000],
+["Chơi lớn","Gây thiệt hại nghiêm trọng cho sinh kế cộng đồng",-4500],
+["Chơi lớn","Lạm dụng niềm tin cộng đồng trên quy mô lớn",-5000],
+["Chơi lớn","Cố ý tổ chức hành vi gây nguy hiểm cho nhiều người",-5000],
+["Chơi lớn","Tái phạm hành vi gây hại nghiêm trọng có hệ thống",-5000],
+["Chơi lớn","Dùng quyền lực để áp bức và trục lợi quy mô lớn",-5000]
+);
+
+// 30 mục bổ sung mỗi danh sách; tổng cộng 100 việc thiện và 100 việc cần tránh.
+good.push(
+["Việc nhỏ","Gấp gọn chăn màn sau khi thức dậy",15],
+["Việc nhỏ","Giữ cửa giúp người đi phía sau",15],
+["Việc nhỏ","Trả lời tin nhắn cần thiết đúng lúc",20],
+["Việc nhỏ","Chia sẻ chỗ ngồi khi phù hợp",20],
+["Việc nhỏ","Thu gom pin cũ đúng điểm tiếp nhận",25],
+["Việc nhỏ","Đọc sách và chia sẻ điều hữu ích",25],
+["Việc nhỏ","Để dành thức ăn đúng cách, tránh bỏ phí",30],
+["Việc nhỏ","Chăm sóc thú cưng có trách nhiệm",30],
+["Việc vừa","Hướng dẫn người lớn tuổi sử dụng dịch vụ công",100],
+["Việc vừa","Hỗ trợ hàng xóm khiêng đồ hoặc sửa việc nhỏ",110],
+["Việc vừa","Góp công chuẩn bị hoạt động khu dân cư",120],
+["Việc vừa","Tặng dụng cụ học tập cho học sinh khó khăn",130],
+["Việc vừa","Hỗ trợ người tìm việc chuẩn bị hồ sơ",140],
+["Việc vừa","Đưa đồ ăn đến người đang cần hỗ trợ",150],
+["Việc vừa","Dành thời gian đọc sách cùng trẻ em",160],
+["Việc vừa","Tham gia chăm sóc không gian sinh hoạt chung",170],
+["Việc vừa","Hỗ trợ phiên dịch hoặc điền biểu mẫu miễn phí",180],
+["Việc vừa","Sửa xe hoặc thiết bị thiết yếu miễn phí",190],
+["Việc vừa","Kèm học miễn phí theo lịch đều đặn",200],
+["Việc lớn","Tổ chức ngày khám phá kỹ năng miễn phí cho trẻ",500],
+["Việc lớn","Góp sức xây dựng lối đi an toàn trong khu dân cư",550],
+["Việc lớn","Hỗ trợ phương tiện học tập cho nhiều học sinh",600],
+["Việc lớn","Phối hợp chăm sóc người vô gia cư",650],
+["Việc lớn","Tham gia chương trình phục hồi sinh kế sau thiên tai",700],
+["Việc lớn","Tổ chức chiến dịch thu gom rác và tái chế",750],
+["Việc lớn","Duy trì hỗ trợ bữa ăn định kỳ cho người khó khăn",800],
+["Việc lớn","Tạo cơ hội thực tập hoặc học nghề cho người trẻ",850],
+["Việc lớn","Hỗ trợ cải thiện nhà vệ sinh và nước sạch",900],
+["Việc lớn","Xây dựng mạng lưới hỗ trợ khẩn cấp tại địa phương",1000],
+["Chơi lớn","Thành lập chương trình học bổng nhiều năm có kiểm toán",2500],
+);
+bad.push(
+["Nhẹ","Để xe chắn lối đi chung",-10],
+["Nhẹ","Không giữ vệ sinh khu vực dùng chung",-15],
+["Nhẹ","Tự ý lấy đồ dùng chung mà không hỏi",-15],
+["Nhẹ","Làm ồn vào giờ nghỉ ngơi",-20],
+["Nhẹ","Bỏ qua lời nhắc nhở lịch sự",-20],
+["Nhẹ","Không xếp lại vật dụng sau khi dùng",-25],
+["Nhẹ","Dùng tài nguyên chung quá mức cần thiết",-25],
+["Nhẹ","Hủy hẹn sát giờ mà không báo lý do",-30],
+["Vừa","Cố tình làm gián đoạn công việc của người khác",-100],
+["Vừa","Không minh bạch khi sử dụng tiền đóng góp chung",-110],
+["Vừa","Tự ý đăng hình người khác khi chưa được đồng ý",-120],
+["Vừa","Nhận công lao của tập thể về mình",-130],
+["Vừa","Thiên vị gây bất công trong phân chia nhiệm vụ",-140],
+["Vừa","Cố ý gây áp lực để người khác im lặng",-150],
+["Vừa","Không thực hiện cam kết hỗ trợ đã nhận",-160],
+["Vừa","Làm sai lệch thông tin trong báo cáo chung",-170],
+["Vừa","Sử dụng tài sản chung cho mục đích riêng",-180],
+["Vừa","Che giấu xung đột lợi ích",-190],
+["Vừa","Gây chia rẽ bằng thông tin bịa đặt",-200],
+["Vừa","Lợi dụng người mới hoặc thiếu kinh nghiệm",-200],
+["Nặng","Cố ý chiếm đoạt tiền quyên góp",-500],
+["Nặng","Đe dọa để buộc người khác phục tùng",-550],
+["Nặng","Hủy hoại nguồn sinh kế của người khác",-600],
+["Nặng","Cố ý làm lộ bí mật gây nguy hiểm",-650],
+["Nặng","Bóc lột người lao động dễ bị tổn thương",-700],
+["Nặng","Lạm dụng trẻ em hoặc người phụ thuộc",-750],
+["Nặng","Dàn dựng bằng chứng để vu oan",-800],
+["Nặng","Cố ý cản trở cứu trợ hoặc hỗ trợ khẩn cấp",-850],
+["Nặng","Tái diễn hành vi quấy rối sau khi đã được cảnh báo",-900],
+["Chơi lớn","Điều hành đường dây chiếm đoạt tài sản nhiều người",-2500],
+);
+// Mục chơi lớn đặc biệt theo yêu cầu: thêm đúng một việc thiện và một việc cần tránh.
+good.push(["Chơi lớn","Thực hiện một dự án thiện nguyện quy mô lớn, minh bạch và tạo tác động lâu dài",10000]);
+bad.push(["Chơi lớn","Cố ý tổ chức hành vi gây tổn hại nghiêm trọng trên quy mô lớn",-20000]);
+
+// Bổ sung 10 việc thiện thực hành hằng ngày.
+good.push(
+["Việc nhỏ","Chủ động nhường đường và giữ an toàn giao thông",40],
+["Việc nhỏ","Gửi lời cảm ơn đến người phục vụ cộng đồng",25],
+["Việc nhỏ","Thu gom rác đúng nơi quy định khi đi dạo",35],
+["Việc vừa","Hỗ trợ người cao tuổi làm thủ tục cần thiết",150],
+["Việc vừa","Chia sẻ bữa ăn với người có hoàn cảnh khó khăn",180],
+["Việc vừa","Tham gia hiến máu tại cơ sở y tế đủ điều kiện",200],
+["Việc vừa","Hướng dẫn trẻ em kỹ năng an toàn phù hợp",160],
+["Việc lớn","Tổ chức hoạt động hỗ trợ học tập miễn phí định kỳ",800],
+["Việc lớn","Phối hợp chăm sóc và trao hỗ trợ cho người neo đơn",900],
+["Chơi lớn","Tài trợ dài hạn một chương trình cộng đồng minh bạch",10000]
+);
+
+// Bổ sung 5 mục chơi lớn cần tránh; nội dung chỉ nhằm nhắc nhở phòng tránh.
+bad.push(
+["Chơi lớn","Sử dụng ma túy trái phép (chơi ma túy)",-20000],
+["Chơi lớn","Sử dụng ma túy dạng đá (đập đá)",-20000],
+["Chơi lớn","Hút hoặc chích ma túy gây nguy hại cho sức khỏe",-20000],
+["Chơi lớn","Sử dụng heroin hoặc chất gây nghiện trái phép (sì ke)",-20000],
+["Chơi lớn","Sử dụng hoặc mang vũ khí quân dụng khi chưa được cấp phép hợp pháp",-20000]
+);
+
+// Chuẩn hóa mức "Nhẹ" thành "Chơi nhỏ" và thêm 5 việc cần tránh mới.
+bad.forEach(item=>{if(item[0]==="Nhẹ")item[0]="Chơi nhỏ";});
+bad.push(
+["Chơi nhỏ","Nói tục, chửi thề",-100],
+["Chơi nhỏ","Nói lời bậy bạ, chia rẽ bạn bè, gia đình và xã hội",-200],
+["Chơi nhỏ","Nói lời cay độc khiến người khác tổn thương",-300],
+["Chơi nhỏ","Nói không đúng sự thật, vu khống hoặc bôi nhọ người khác",-400],
+["Chơi lớn","Ích kỷ, hai mặt, lấy lợi ích của người khác về cho bản thân",-20000]
+);
+
+const goods=[["🌸","Hoa sen thanh tịnh",20],["📿","Chuỗi hạt an nhiên",50],["🪷","Tòa sen vàng",100],["🕯️","Đèn trí tuệ",150],["🏮","Đèn lồng Cực Lạc",200],["💎","Ngọc tâm thanh tịnh",300],["☸️","Pháp luân ánh sáng",800]];
+const countries195 = [
+"Afghanistan","Albania","Algeria","Andorra","Angola","Antigua và Barbuda","Argentina","Armenia","Australia","Áo","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Bỉ","Belize","Benin","Bhutan","Bolivia","Bosnia và Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cabo Verde","Campuchia","Cameroon","Canada","Cộng hòa Trung Phi","Chad","Chile","Trung Quốc","Colombia","Comoros","Cộng hòa Congo","Costa Rica","Bờ Biển Ngà","Croatia","Cuba","Síp","Cộng hòa Séc","Cộng hòa Dân chủ Congo","Đan Mạch","Djibouti","Dominica","Cộng hòa Dominica","Ecuador","Ai Cập","El Salvador","Guinea Xích Đạo","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Phần Lan","Pháp","Gabon","Gambia","Georgia","Đức","Ghana","Hy Lạp","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","Ấn Độ","Indonesia","Iran","Iraq","Ireland","Israel","Ý","Jamaica","Nhật Bản","Jordan","Kazakhstan","Kenya","Kiribati","Triều Tiên","Hàn Quốc","Kuwait","Kyrgyzstan","Lào","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Litva","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Quần đảo Marshall","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mông Cổ","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Hà Lan","New Zealand","Nicaragua","Niger","Nigeria","Bắc Macedonia","Na Uy","Oman","Pakistan","Palau","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Ba Lan","Bồ Đào Nha","Qatar","Romania","Nga","Rwanda","Saint Kitts và Nevis","Saint Lucia","Saint Vincent và Grenadines","Samoa","San Marino","São Tomé và Príncipe","Ả Rập Xê Út","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Quần đảo Solomon","Somalia","Nam Phi","Nam Sudan","Tây Ban Nha","Sri Lanka","Sudan","Suriname","Thụy Điển","Thụy Sĩ","Syria","Tajikistan","Tanzania","Thái Lan","Đông Timor","Togo","Tonga","Trinidad và Tobago","Tunisia","Thổ Nhĩ Kỳ","Turkmenistan","Tuvalu","Uganda","Ukraine","Các Tiểu vương quốc Ả Rập Thống nhất","Vương quốc Anh","Hoa Kỳ","Uruguay","Uzbekistan","Vanuatu","Venezuela","Việt Nam","Yemen","Zambia","Zimbabwe","Tòa Thánh (Vatican)","Nhà nước Palestine"
+];
+let data=JSON.parse(localStorage.getItem("tpc_data")||'{"points":0,"owned":[],"history":[],"lastGift":"","lastSpin":"","name":"Hành giả","equipped":""}');
+if(!Array.isArray(data.owned))data.owned=[];
+if(!data.profile || typeof data.profile!=="object")data.profile={name:data.name||"",hamlet:"",commune:"",province:"",country:"Việt Nam"};
+if(typeof data.profile.name!=="string")data.profile.name=data.name||"";
+if(typeof data.profile.hamlet!=="string")data.profile.hamlet="";
+if(typeof data.profile.commune!=="string")data.profile.commune="";
+if(typeof data.profile.province!=="string")data.profile.province="";
+if(!countries195.includes(data.profile.country))data.profile.country="Việt Nam";
+if(!Array.isArray(data.profile.goodDone))data.profile.goodDone=[];
+if(!Array.isArray(data.profile.badDone))data.profile.badDone=[];
+if(!Array.isArray(data.profiles))data.profiles=[];
+if(data.profile.name && !data.profiles.some(p=>p.name===data.profile.name))data.profiles.push({...data.profile});
+const countrySelect=document.getElementById("profileCountry");
+countrySelect.innerHTML=countries195.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+if(typeof data.equipped!=="string")data.equipped="";
+data.owned=data.owned.filter(x=>x!=="Vương miện Thiên Giới");
+if(data.equipped==="Vương miện Thiên Giới")data.equipped="";
+function save(){localStorage.setItem("tpc_data",JSON.stringify(data));render()}
+function fmt(n){return Math.floor(n).toLocaleString("vi-VN")}
+function add(n,label="Tích Phước"){data.points+=n;log(label,n);save()}
+function log(label,n){data.history.unshift({label,n,date:new Date().toLocaleString("vi-VN")});data.history=data.history.slice(0,300)}
+function render(){document.getElementById("points").textContent=fmt(data.points);document.getElementById("merit").textContent=fmt(Math.floor(data.points/1000));document.getElementById("owned").textContent=data.owned.length;document.getElementById("tx").textContent=data.history.length;let rank=data.points>=1000000?"Đại Giác":data.points>=100000?"Tâm Sen":data.points>=10000?"Tinh Tấn":data.points>=1000?"Thiện Tâm":"Sơ Tâm";document.getElementById("rank").textContent="🌱 "+rank;let level=Math.min(100,Math.floor(data.points/1000)+1);document.getElementById("level").textContent=`Cấp ${level} / 100`;document.getElementById("rankhint").textContent=level===100?"Bạn đã chạm cột mốc cao nhất!":"Mỗi ngày một việc tốt, mỗi bước một an nhiên.";document.getElementById("bar").style.width=(data.points%1000)/10+"%";document.getElementById("next").textContent=level===100?"Đã hoàn thành 100 cấp":`Còn ${fmt(1000-data.points%1000)} Phước để lên cấp tiếp theo`;document.getElementById("historylist").innerHTML=data.history.map(x=>`<div><span>${esc(x.label)}<small class="muted"> · ${x.date}</small></span><b style="color:${x.n>=0?'#8fe0c1':'#e99b9b'}">${x.n>=0?'+':''}${fmt(x.n)}</b></div>`).join("")||'<p class="muted">Chưa có hoạt động nào.</p>';document.getElementById("milestones").innerHTML=[100,1000,10000,100000,1000000].map((v,i)=>`<div>${data.points>=v?"✅":"🔒"} ${fmt(v)} Phước – ${["Khởi Tâm","Thiện Tâm","Tinh Tấn","Tâm Sen","Đại Giác"][i]}</div>`).join("");document.getElementById("player").value=data.profile.name||data.name||"";document.getElementById("profileHamlet").value=data.profile.hamlet||"";document.getElementById("profileCommune").value=data.profile.commune||"";document.getElementById("profileProvince").value=data.profile.province||"";document.getElementById("profileCountry").value=data.profile.country||"Việt Nam";if(typeof renderShop==="function")renderShop();if(typeof renderProfileTasks==="function")renderProfileTasks();if(typeof renderProfileSelect==="function")renderProfileSelect()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function makeList(id,arr,isGood){
+ document.getElementById(id).innerHTML=arr.map((v,i)=>{
+  const tier=Array.isArray(v)?v[0]:"Việc nhỏ", name=Array.isArray(v)?v[1]:String(v), score=Array.isArray(v)?Number(v[2]||0):(isGood?10:-10);
+  const search=(tier+" "+name).toLowerCase();
+  return `<div class="item" data-search="${esc(search)}"><div><b>${isGood?"🌱":"⚖️"} ${esc(name)}</b><small>${esc(tier)}</small><span class="score ${isGood?"":"penalty"}">${score>0?"+":""}${fmt(score)} Phước</span></div><div class="item-actions"><button class="${isGood?"":"danger"}" onclick="recordItem(${isGood?"true":"false"},${i})">${isGood?"Ghi nhận":"Ghi phạt"}</button></div></div>`;
+ }).join("");
+}
+function recordItem(isGood,index){
+ const arr=isGood?good:bad, v=arr[index];if(!v)return;
+ const tier=Array.isArray(v)?v[0]:"", name=Array.isArray(v)?v[1]:String(v), score=Array.isArray(v)?Number(v[2]||0):(isGood?10:-10);
+ if(!isGood && !confirm(`Ghi nhận lỗi: ${name}?\nSẽ trừ ${fmt(Math.abs(score))} Phước.`))return;
+ add(score,name);
+}
+function filterItems(id,q){document.querySelectorAll("#"+id+" .item").forEach(x=>x.style.display=x.dataset.search.includes(q.toLowerCase())?"flex":"none")}
+function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==id));document.querySelectorAll(".tabs button").forEach(x=>{let on=x.dataset.tab===id;x.classList.toggle("active",on);x.classList.toggle("secondary",!on)})}
+function renderShop(){
+ const list=document.getElementById("shoplist");if(!list)return;
+ list.innerHTML=goods.map((g,i)=>{
+  const cost=Number(g[2])*1000,owned=data.owned.includes(g[1]),enough=Number(data.points)>=cost;
+  const label=owned?"Đã sở hữu":(enough?"Đổi vật phẩm":"Chưa đủ Phước");
+  const disabled=owned||!enough;
+  return `<div class="item"><div><b>${g[0]} ${g[1]}</b><small>${fmt(g[2])} Phép · cần ${fmt(cost)} Phước${owned?" · Đã có trong bộ sưu tập":""}</small></div><button ${disabled?"disabled":""} style="${disabled?"opacity:.55;cursor:not-allowed;":""}" onclick="buy(${i})">${label}</button></div>`;
+ }).join("");
+}
+function buy(i){
+ const g=goods[Number(i)];if(!g)return alert("Vật phẩm không hợp lệ.");
+ if(!Array.isArray(data.owned))data.owned=[];
+
+ if(data.owned.includes(g[1]))return alert("Bạn đã sở hữu "+g[1]+" rồi.");
+ const cost=Number(g[2])*1000,points=Number(data.points)||0;
+ if(points<cost)return alert(`Bạn cần ${fmt(cost)} Phước để mua ${g[1]}. Hiện có ${fmt(points)} Phước, còn thiếu ${fmt(cost-points)} Phước.`);
+ if(!confirm(`Xác nhận mua / đổi ${g[1]} với ${fmt(cost)} Phước (${fmt(g[2])} Phép)?`))return;
+ data.points=points-cost;data.owned.push(g[1]);log("Mua / đổi "+g[1],-cost);
+ save();alert("Mua / đổi thành công! "+g[1]+" đã được thêm vào bộ sưu tập.");
+}
+function dailyGift(){let d=new Date().toLocaleDateString("en-CA");if(data.lastGift===d)return alert("Bạn đã nhận quà hôm nay rồi nhé!");data.lastGift=d;add(5000,"Quà tặng mỗi ngày");alert("Bạn nhận được 5.000 Phước 🌸")}
+function spin(){let d=new Date().toLocaleDateString("en-CA");if(data.lastSpin===d)return alert("Bạn đã quay hôm nay rồi!");data.lastSpin=d;let prize=[500,1000,2000,5000,10000][Math.floor(Math.random()*5)];add(prize,"Vòng quay may mắn");alert("Chúc mừng! Bạn nhận "+fmt(prize)+" Phước 🎉")}
+function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tich-phuoc-cuc-lac-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(typeof d.points!=="number"||!Array.isArray(d.history)||!Array.isArray(d.owned))throw 0;data=d;save();alert("Khôi phục dữ liệu thành công.")}catch{alert("Tệp sao lưu không hợp lệ.")}};r.readAsText(f)}
+function clearHistory(){if(confirm("Xóa toàn bộ nhật ký?")){data.history=[];save()}}
+function resetAll(){if(confirm("Đặt lại toàn bộ điểm Phước, vật phẩm và lịch sử? Hãy sao lưu trước nếu cần.")){data={points:0,owned:[],history:[],lastGift:"",lastSpin:"",name:"Hành giả",profile:{name:"",hamlet:"",commune:"",province:"",country:"Việt Nam",goodDone:[],badDone:[]},profiles:[],equipped:""};save()}}
+function renderProfileSelect(){
+ const el=document.getElementById("profileSelect");if(!el)return;
+ const current=data.profile?.name||"";el.innerHTML='<option value="">Hồ sơ hiện tại</option>'+data.profiles.map(p=>`<option value="${esc(p.name)}">${esc(p.name)}</option>`).join("");el.value=current;
+}
+function switchProfile(name){
+ if(!name)return;const p=data.profiles.find(x=>x.name===name);if(!p)return;data.profile={...p};data.name=p.name||"Hành giả";save();
+}
+function newProfile(){
+ const name=prompt("Nhập tên cá nhân mới:");if(!name||!name.trim())return;
+ const clean=name.trim();if(data.profiles.some(p=>p.name.toLocaleLowerCase()===clean.toLocaleLowerCase()))return alert("Tên hồ sơ này đã tồn tại. Hãy chọn hồ sơ trong danh sách.");
+ data.profile={name:clean,hamlet:"",commune:"",province:"",country:"Việt Nam",goodDone:[],badDone:[]};data.name=clean;save();alert("Đã tạo hồ sơ cá nhân mới.");
+}
+function renderProfileTasks(){
+ if(!document.getElementById("profileGoodList"))return;
+ const gd=Array.isArray(data.profile.goodDone)?data.profile.goodDone:[];const bd=Array.isArray(data.profile.badDone)?data.profile.badDone:[];
+ const make=(arr,done,isGood)=>arr.map((v,i)=>{const tier=v[0],name=v[1],score=Number(v[2]||0),checked=done.includes(i);return `<div class="item" data-search="${esc((tier+" "+name).toLowerCase())}"><div><b>${isGood?"🌱":"⚖️"} ${esc(name)}</b><small>${esc(tier)}</small><span class="score ${isGood?"":"penalty"}">${score>0?"+":""}${fmt(score)} Phước</span></div><div class="item-actions"><button class="${isGood?"":"danger"}" ${checked?"disabled":""} onclick="recordProfileItem(${isGood},${i})">${checked?"Đã ghi nhận":(isGood?"Ghi nhận":"Ghi phạt")}</button></div></div>`}).join("");
+ document.getElementById("profileGoodList").innerHTML=make(good,gd,true);document.getElementById("profileBadList").innerHTML=make(bad,bd,false);
+ document.getElementById("profileGoodProgress").textContent=`${gd.length} / ${good.length} việc thiện đã ghi nhận`;document.getElementById("profileBadProgress").textContent=`${bd.length} / ${bad.length} việc cần tránh đã ghi nhận`;document.getElementById("profileGoodTitle").textContent=good.length;document.getElementById("profileBadTitle").textContent=bad.length;
+ document.getElementById("profileGoodBar").style.width=(gd.length/good.length*100)+"%";document.getElementById("profileBadBar").style.width=(bd.length/bad.length*100)+"%";
+}
+function recordProfileItem(isGood,index){
+ const arr=isGood?good:bad,doneKey=isGood?"goodDone":"badDone",v=arr[index];if(!v)return;
+ if(!Array.isArray(data.profile[doneKey]))data.profile[doneKey]=[];if(data.profile[doneKey].includes(index))return alert("Mục này đã được ghi nhận trong hồ sơ này.");
+ const score=Number(v[2]||0),name=v[1];if(!isGood&&!confirm(`Ghi nhận lỗi: ${name}?\nSẽ trừ ${fmt(Math.abs(score))} Phước.`))return;
+ data.profile[doneKey].push(index);data.points+=score;log(name,score);
+ const ix=data.profiles.findIndex(p=>p.name===data.profile.name);if(ix>=0)data.profiles[ix]={...data.profile};else if(data.profile.name)data.profiles.push({...data.profile});
+ save();
+}
+function saveProfile(){
+ const previous=data.profile||{};data.profile={...previous,name:document.getElementById("player").value.trim(),hamlet:document.getElementById("profileHamlet").value.trim(),commune:document.getElementById("profileCommune").value.trim(),province:document.getElementById("profileProvince").value.trim(),country:document.getElementById("profileCountry").value,goodDone:Array.isArray(previous.goodDone)?previous.goodDone:[],badDone:Array.isArray(previous.badDone)?previous.badDone:[]};
+ data.name=data.profile.name||"Hành giả";const ix=data.profiles.findIndex(p=>p.name===data.profile.name);if(ix>=0)data.profiles[ix]={...data.profile};else if(data.profile.name)data.profiles.push({...data.profile});save();alert("Đã lưu hồ sơ cá nhân.");
+}
+
+function updateEventStatus(){
+ const now=new Date(),start=new Date(2026,11,25,0,0,0),end=new Date(2027,11,31,23,59,59);
+ const el=document.getElementById("eventStatus");if(!el)return;
+ el.textContent=now<start?"SẮP DIỄN RA":now<=end?"ĐANG DIỄN RA":"ĐÃ KẾT THÚC";
+}
+updateEventStatus();
+makeList("goodlist",good,true);
+document.getElementById("goodCount").textContent=good.length+" mục";
+document.getElementById("badCount").textContent=bad.length+" mục";makeList("badlist",bad,false);renderShop();render();
+</script></body></html>
