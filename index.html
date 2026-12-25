@@ -31,11 +31,22 @@
 <section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="badge" id="rank">🌱 Sơ Tâm</span><h3 style="margin:9px 0 0">Hành trình tu tập của bạn</h3><div class="muted" id="rankhint">Hãy tiếp tục gieo việc lành</div></div><div class="muted" id="level">Cấp 1 / 100</div></div><div class="progress"><i id="bar"></i></div><div class="muted" id="next">Còn 100 Phước để đạt cấp tiếp theo</div></section>
 <nav class="tabs"><button class="active" data-tab="good" onclick="showTab('good')">🌱 Việc thiện</button><button data-tab="bad" class="secondary" onclick="showTab('bad')">⚖️ Việc cần tránh</button><button data-tab="shop" class="secondary" onclick="showTab('shop')">🛍️ Shop</button><button data-tab="history" class="secondary" onclick="showTab('history')">📜 Nhật ký</button><button data-tab="daily" class="secondary" onclick="showTab('daily')">🎁 Mỗi ngày</button></nav>
 <section id="good" class="panel tab"><h3>🌱 Việc thiện nên thực hành <span class="badge" id="goodCount">100 mục</span></h3><p class="muted">Chọn việc bạn đã thực hiện để cộng điểm theo mức độ từ việc nhỏ đến việc chơi lớn.</p><div class="tier-guide"><div><b>🌱 Việc nhỏ</b><small>+10 đến +50 Phước</small></div><div><b>🌿 Việc vừa</b><small>+100 đến +200 Phước</small></div><div><b>🌳 Việc lớn</b><small>+500 đến +1.000 Phước</small></div><div><b>Chơi lớn</b><small>+2.000 đến +10.000 Phước</small></div></div><input class="search" placeholder="Tìm việc thiện..." oninput="filterItems('goodlist',this.value)"><div id="goodlist" class="items"></div></section>
-<section id="bad" class="panel tab hidden"><h3>⚖️ Việc cần tránh <span class="badge" id="badCount">111 mục</span></h3><p class="muted">Nếu lỡ thực hiện, chọn nút ghi nhận để trừ điểm theo mức độ. Đây là công cụ tự nhắc nhở, không phải phán xét người khác.</p><div class="tier-guide"><div><b>⚠️ Chơi nhỏ</b><small>−10 đến −50 Phước</small></div><div><b>⚠️ Vừa</b><small>−100 đến −200 Phước</small></div><div><b>⛔ Nặng</b><small>−500 đến −1.000 Phước</small></div><div><b>🚨 Chơi lớn</b><small>−2.000 đến −20.000 Phước</small></div></div><input class="search" placeholder="Tìm nội dung..." oninput="filterItems('badlist',this.value)"><div id="badlist" class="items"></div></section>
+<section id="bad" class="panel tab hidden"><h3>⚖️ Việc cần tránh <span class="badge" id="badCount">111 mục</span></h3><p class="muted">Nếu lỡ thực hiện, chọn nút ghi nhận để trừ điểm theo mức độ. Đây là công cụ tự nhắc nhở, không phải phán xét người khác.</p><div class="tier-guide"><div><b>⚠️ Chơi nhỏ</b><small>−10 đến −50 Phước</small></div><div><b>⚠️ Vừa</b><small>−100 đến −200 Phước</small></div><div><b>⛔ Nặng</b><small>−500 đến −1.000 Phước</small></div><div><b>🚨 Chơi lớn</b><small>−2.000 đến −20.000 Phước</small></div><div><b>🚨 Chơi Hết Lớn</b><small>−200.000 Phước</small></div></div><input class="search" placeholder="Tìm nội dung..." oninput="filterItems('badlist',this.value)"><div id="badlist" class="items"></div></section>
 <section id="shop" class="panel tab hidden"><h3>🛍️ Shop vật phẩm Cực Lạc</h3><p class="muted">Dùng Phép quy đổi từ điểm Phước để mở vật phẩm sưu tầm.</p><div id="shoplist" class="items"></div></section>
 <section id="history" class="panel tab hidden"><h3>📜 Nhật ký công đức</h3><div class="actions" style="margin-bottom:10px"><button class="secondary" onclick="backup()">💾 Xuất nhật ký</button><button class="danger" onclick="clearHistory()">Xóa lịch sử</button></div><div id="historylist" class="history"></div></section>
 <section id="daily" class="panel tab hidden"><h3>🎁 Quà tặng mỗi ngày</h3><p>Nhận quà đăng nhập một lần mỗi ngày.</p><div class="item"><div><b>🌸 Lộc Sen An Lành</b><small>+5.000 Phước · Mỗi ngày một lần</small></div><button onclick="dailyGift()">Nhận quà</button></div><div class="item" style="margin-top:9px"><div><b>🔥 Vòng quay may mắn</b><small>Một lượt quay mỗi ngày · Phần thưởng ngẫu nhiên</small></div><button onclick="spin()">Quay ngay</button></div></section>
-<section class="section cols"><div class="panel"><h3>🏆 Cột mốc tu tập</h3><div id="milestones" class="history"></div></div><div class="panel"><h3>👤 Hồ sơ từng cá nhân</h3><p class="muted">Nhập thông tin cá nhân và nơi cư trú. Quốc gia có danh sách 195 quốc gia/vùng quan sát viên theo danh mục quốc tế.</p><div class="profile-grid"><label class="profile-field profile-country">Chọn hồ sơ cá nhân<select id="profileSelect" onchange="switchProfile(this.value)"><option value="">Hồ sơ hiện tại</option></select></label><label class="profile-field">Tên của cá nhân<input id="player" placeholder="Nhập họ và tên" maxlength="80" autocomplete="name"></label><label class="profile-field">Ấp / Khu phố<input id="profileHamlet" placeholder="Nhập ấp hoặc khu phố" maxlength="100"></label><label class="profile-field">Xã / Phường<input id="profileCommune" placeholder="Nhập xã hoặc phường" maxlength="100"></label><label class="profile-field">Tỉnh / Thành phố<input id="profileProvince" placeholder="Nhập tỉnh hoặc thành phố" maxlength="100"></label><label class="profile-field profile-country">Quốc gia (195 lựa chọn)<select id="profileCountry"></select></label></div><div class="actions" style="margin-top:12px"><button onclick="saveProfile()">Lưu hồ sơ</button><button class="secondary" onclick="newProfile()">＋ Thêm cá nhân</button><button class="secondary" onclick="backup()">Sao lưu JSON</button><button class="danger" onclick="resetAll()">Đặt lại dữ liệu</button></div><div class="section" style="margin-top:18px"><h3>🌱 <span id="profileGoodTitle">111</span> việc thiện của cá nhân</h3><p class="muted">Danh sách riêng theo hồ sơ đang chọn. Ghi nhận việc đã làm để cộng điểm và lưu tiến độ.</p><div class="progress"><i id="profileGoodBar"></i></div><div class="muted" id="profileGoodProgress">0 / 101 việc đã ghi nhận</div><input class="search" placeholder="Tìm trong danh sách việc thiện..." oninput="filterItems('profileGoodList',this.value)"><div id="profileGoodList" class="items"></div></div><div class="section" style="margin-top:22px"><h3>⚖️ <span id="profileBadTitle">111</span> việc cần tránh của cá nhân</h3><p class="muted">Danh sách nhắc nhở riêng theo hồ sơ. Ghi nhận khi lỡ thực hiện để tự đánh giá và trừ điểm.</p><div class="progress"><i id="profileBadBar"></i></div><div class="muted" id="profileBadProgress">0 / 101 việc đã ghi nhận</div><input class="search" placeholder="Tìm trong danh sách việc cần tránh..." oninput="filterItems('profileBadList',this.value)"><div id="profileBadList" class="items"></div></div><p class="notice">Thông tin hồ sơ và tiến độ danh sách việc thiện và việc cần tránh được lưu trên trình duyệt của thiết bị này. Hãy sao lưu định kỳ để tránh mất dữ liệu khi đổi máy hoặc xóa dữ liệu trình duyệt.</p></div></section>
+<section class="section cols"><div class="panel"><h3>🏆 Cột mốc tu tập</h3><div id="milestones" class="history"></div></div><div class="panel"><h3>👤 Hồ sơ từng cá nhân</h3><p class="muted">Nhập thông tin cá nhân và nơi cư trú. Quốc gia có danh sách 195 quốc gia/vùng quan sát viên theo danh mục quốc tế.</p><div class="profile-grid"><label class="profile-field profile-country">Chọn hồ sơ cá nhân<select id="profileSelect" onchange="switchProfile(this.value)"><option value="">Hồ sơ hiện tại</option></select></label><label class="profile-field">Tên của cá nhân<input id="player" placeholder="Nhập họ và tên" maxlength="80" autocomplete="name"></label><label class="profile-field">Ấp / Khu phố<input id="profileHamlet" placeholder="Nhập ấp hoặc khu phố" maxlength="100"></label><label class="profile-field">Xã / Phường<input id="profileCommune" placeholder="Nhập xã hoặc phường" maxlength="100"></label><label class="profile-field">Tỉnh / Thành phố<input id="profileProvince" placeholder="Nhập tỉnh hoặc thành phố" maxlength="100"></label><label class="profile-field profile-country">Quốc gia (195 lựa chọn)<select id="profileCountry"></select></label></div><div class="actions" style="margin-top:12px"><button onclick="saveProfile()">Lưu hồ sơ</button><button class="secondary" onclick="newProfile()">＋ Thêm cá nhân</button><button class="secondary" onclick="backup()">Sao lưu JSON</button><button class="danger" onclick="resetAll()">Đặt lại dữ liệu</button></div><div class="section" style="margin-top:18px"><h3>🌱 <span id="profileGoodTitle">111</span> việc thiện của cá nhân</h3><p class="muted">Danh sách riêng theo hồ sơ đang chọn. Ghi nhận việc đã làm để cộng điểm và lưu tiến độ.</p><div class="progress"><i id="profileGoodBar"></i></div><div class="muted" id="profileGoodProgress">0 / 101 việc đã ghi nhận</div><input class="search" placeholder="Tìm trong danh sách việc thiện..." oninput="filterItems('profileGoodList',this.value)"><div id="profileGoodList" class="items"></div></div><div class="section" style="margin-top:22px"><h3>⚖️ <span id="profileBadTitle">111</span> việc cần tránh của cá nhân</h3><p class="muted">Danh sách nhắc nhở riêng theo hồ sơ. Ghi nhận khi lỡ thực hiện để tự đánh giá và trừ điểm.</p><div class="progress"><i id="profileBadBar"></i></div><div class="muted" id="profileBadProgress">0 / 101 việc đã ghi nhận</div>
+<div class="section" style="margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:14px">
+ <h3>☸️ Xét điểm &amp; phẩm vị Cõi Phật</h3>
+ <p class="muted">Theo dõi điểm Phước và tiến độ 111 việc thiện của từng hồ sơ. Đây là hệ thống danh hiệu trong ứng dụng, không xác nhận hay dự đoán kết quả tôn giáo ngoài đời thực.</p>
+ <div class="item"><div><b>Điểm Phước cá nhân</b><small id="personalMeritScore">0 / 100.000.000.000</small></div><b id="personalMeritPercent">0%</b></div>
+ <div class="progress"><i id="personalMeritBar"></i></div>
+ <div class="item"><div><b>Điều kiện việc thiện theo cấp</b><small id="personalGoodRule">Cần hoàn thành ít nhất 56/111 việc thiện</small></div><b id="personalGoodCount">0/56</b></div>
+ <div class="progress"><i id="personalGoodBar"></i></div>
+ <p class="notice" id="personalMeritStatus">Đang tích lũy điểm và việc thiện.</p>
+ <h3 style="margin-top:16px">🏆 Bảng điểm cao nhất của từng người</h3>
+ <div id="personalMeritRanking" class="history"></div>
+</div><input class="search" placeholder="Tìm trong danh sách việc cần tránh..." oninput="filterItems('profileBadList',this.value)"><div id="profileBadList" class="items"></div></div><p class="notice">Thông tin hồ sơ và tiến độ danh sách việc thiện và việc cần tránh được lưu trên trình duyệt của thiết bị này. Hãy sao lưu định kỳ để tránh mất dữ liệu khi đổi máy hoặc xóa dữ liệu trình duyệt.</p></div></section>
 <p class="notice">Ứng dụng mang tính giải trí và tự nhắc nhở sống tích cực. Điểm số, vật phẩm và phép quy đổi không đại diện cho công đức, nghi lễ hay kết quả tôn giáo ngoài đời thực.</p>
 <footer class="foot">🪷 TÍCH PHƯỚC CỰC LẠC · ULTIMATE 2026 · An nhiên trong từng việc thiện</footer>
 </main>
@@ -263,6 +274,13 @@ bad.push(["Chơi lớn","Cố ý tổ chức hành vi gây tổn hại nghiêm t
 // Bổ sung hành vi cần tránh theo yêu cầu.
 bad.push(["Chơi lớn","Ăn trộm chó",-20000]);
 
+// Bổ sung các hành vi cần tránh theo yêu cầu mới.
+bad.push(
+["Chơi lớn","Ăn trộm súc vật",-20000],
+["Chơi lớn","Ăn trộm tài sản",-20000],
+["Chơi Hết Lớn","Cướp tiệm vàng",-200000]
+);
+
 // Bổ sung 10 việc thiện thực hành hằng ngày.
 good.push(
 ["Việc nhỏ","Chủ động nhường đường và giữ an toàn giao thông",40],
@@ -310,19 +328,59 @@ if(typeof data.profile.province!=="string")data.profile.province="";
 if(!countries195.includes(data.profile.country))data.profile.country="Việt Nam";
 if(!Array.isArray(data.profile.goodDone))data.profile.goodDone=[];
 if(!Array.isArray(data.profile.badDone))data.profile.badDone=[];
+const MAX_MERIT_POINTS=100000000000;
+data.points=Math.max(0,Math.min(MAX_MERIT_POINTS,Number(data.points)||0));
+if(typeof data.profile.points!=="number")data.profile.points=data.points;
+
 if(!Array.isArray(data.profiles))data.profiles=[];
-if(data.profile.name && !data.profiles.some(p=>p.name===data.profile.name))data.profiles.push({...data.profile});
+data.profiles=data.profiles.map(p=>({...p,points:typeof p.points==="number"?Math.max(0,Math.min(MAX_MERIT_POINTS,p.points)):0}));
+if(data.profile.name){
+ const activeIndex=data.profiles.findIndex(p=>p.name===data.profile.name);
+ if(activeIndex<0)data.profiles.push({...data.profile,points:data.points});
+ else data.profiles[activeIndex]={...data.profiles[activeIndex],...data.profile,points:data.points};
+}
 const countrySelect=document.getElementById("profileCountry");
 countrySelect.innerHTML=countries195.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
 
 if(typeof data.equipped!=="string")data.equipped="";
 data.owned=data.owned.filter(x=>x!=="Vương miện Thiên Giới");
 if(data.equipped==="Vương miện Thiên Giới")data.equipped="";
-function save(){localStorage.setItem("tpc_data",JSON.stringify(data));render()}
+function save(){
+ data.points=Math.max(0,Math.min(MAX_MERIT_POINTS,Number(data.points)||0));
+ if(data.profile){data.profile.points=data.points;}
+ const pi=data.profiles.findIndex(p=>p.name===data.profile?.name);
+ if(pi>=0)data.profiles[pi]={...data.profiles[pi],...data.profile,points:data.points};
+ localStorage.setItem("tpc_data",JSON.stringify(data));render()
+}
 function fmt(n){return Math.floor(n).toLocaleString("vi-VN")}
-function add(n,label="Tích Phước"){data.points+=n;log(label,n);save()}
+function add(n,label="Tích Phước"){
+ const before=data.points;
+ data.points=Math.max(0,Math.min(MAX_MERIT_POINTS,data.points+Number(n||0)));
+ const applied=data.points-before;
+ log(label,applied);save()
+}
 function log(label,n){data.history.unshift({label,n,date:new Date().toLocaleString("vi-VN")});data.history=data.history.slice(0,300)}
-function render(){document.getElementById("points").textContent=fmt(data.points);document.getElementById("merit").textContent=fmt(Math.floor(data.points/1000));document.getElementById("owned").textContent=data.owned.length;document.getElementById("tx").textContent=data.history.length;let rank=data.points>=1000000?"Đại Giác":data.points>=100000?"Tâm Sen":data.points>=10000?"Tinh Tấn":data.points>=1000?"Thiện Tâm":"Sơ Tâm";document.getElementById("rank").textContent="🌱 "+rank;let level=Math.min(100,Math.floor(data.points/1000)+1);document.getElementById("level").textContent=`Cấp ${level} / 100`;document.getElementById("rankhint").textContent=level===100?"Bạn đã chạm cột mốc cao nhất!":"Mỗi ngày một việc tốt, mỗi bước một an nhiên.";document.getElementById("bar").style.width=(data.points%1000)/10+"%";document.getElementById("next").textContent=level===100?"Đã hoàn thành 100 cấp":`Còn ${fmt(1000-data.points%1000)} Phước để lên cấp tiếp theo`;document.getElementById("historylist").innerHTML=data.history.map(x=>`<div><span>${esc(x.label)}<small class="muted"> · ${x.date}</small></span><b style="color:${x.n>=0?'#8fe0c1':'#e99b9b'}">${x.n>=0?'+':''}${fmt(x.n)}</b></div>`).join("")||'<p class="muted">Chưa có hoạt động nào.</p>';document.getElementById("milestones").innerHTML=[100,1000,10000,100000,1000000].map((v,i)=>`<div>${data.points>=v?"✅":"🔒"} ${fmt(v)} Phước – ${["Khởi Tâm","Thiện Tâm","Tinh Tấn","Tâm Sen","Đại Giác"][i]}</div>`).join("");document.getElementById("player").value=data.profile.name||data.name||"";document.getElementById("profileHamlet").value=data.profile.hamlet||"";document.getElementById("profileCommune").value=data.profile.commune||"";document.getElementById("profileProvince").value=data.profile.province||"";document.getElementById("profileCountry").value=data.profile.country||"Việt Nam";if(typeof renderShop==="function")renderShop();if(typeof renderProfileTasks==="function")renderProfileTasks();if(typeof renderProfileSelect==="function")renderProfileSelect()}
+function render(){document.getElementById("points").textContent=fmt(data.points);document.getElementById("merit").textContent=fmt(Math.floor(data.points/1000));document.getElementById("owned").textContent=data.owned.length;document.getElementById("tx").textContent=data.history.length;let rank=data.points>=1000000?"Đại Giác":data.points>=100000?"Tâm Sen":data.points>=10000?"Tinh Tấn":data.points>=1000?"Thiện Tâm":"Sơ Tâm";document.getElementById("rank").textContent="🌱 "+rank;let level=Math.min(100,Math.floor(data.points/1000)+1);document.getElementById("level").textContent=`Cấp ${level} / 100`;document.getElementById("rankhint").textContent=level===100?"Bạn đã chạm cột mốc cao nhất!":"Mỗi ngày một việc tốt, mỗi bước một an nhiên.";document.getElementById("bar").style.width=(data.points%1000)/10+"%";document.getElementById("next").textContent=level===100?"Đã hoàn thành 100 cấp":`Còn ${fmt(1000-data.points%1000)} Phước để lên cấp tiếp theo`;document.getElementById("historylist").innerHTML=data.history.map(x=>`<div><span>${esc(x.label)}<small class="muted"> · ${x.date}</small></span><b style="color:${x.n>=0?'#8fe0c1':'#e99b9b'}">${x.n>=0?'+':''}${fmt(x.n)}</b></div>`).join("")||'<p class="muted">Chưa có hoạt động nào.</p>';const milestones=[
+[100,"Khởi Tâm"],
+[1000,"Thiện Tâm"],
+[10000,"Tinh Tấn"],
+[100000,"Tâm Sen"],
+[1000000,"Đại Giác"],
+[10000000,"Tâm Sáng"],
+[20000000,"Bồ Đề"],
+[50000000,"Liên Hoa"],
+[100000000,"Từ Bi"],
+[200000000,"Trí Tuệ"],
+[500000000,"Pháp Vân"],
+[1000000000,"Kim Cang"],
+[2000000000,"Chánh Giác"],
+[5000000000,"Vô Lượng"],
+[10000000000,"☸️ Cực Lạc"],
+[20000000000,"Pháp Giới"],
+[50000000000,"Vô Cực"],
+[100000000000,"Viên Mãn"]
+];
+document.getElementById("milestones").innerHTML=milestones.map(([v,name])=>`<div>${data.points>=v?"✅":"🔒"} ${fmt(v)} Phước – ${name}</div>`).join("");document.getElementById("player").value=data.profile.name||data.name||"";document.getElementById("profileHamlet").value=data.profile.hamlet||"";document.getElementById("profileCommune").value=data.profile.commune||"";document.getElementById("profileProvince").value=data.profile.province||"";document.getElementById("profileCountry").value=data.profile.country||"Việt Nam";if(typeof renderShop==="function")renderShop();if(typeof renderProfileTasks==="function")renderProfileTasks();if(typeof renderProfileSelect==="function")renderProfileSelect();if(typeof renderMeritReview==="function")renderMeritReview()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function makeList(id,arr,isGood){
  document.getElementById(id).innerHTML=arr.map((v,i)=>{
@@ -365,17 +423,46 @@ function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"applica
 function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(typeof d.points!=="number"||!Array.isArray(d.history)||!Array.isArray(d.owned))throw 0;data=d;save();alert("Khôi phục dữ liệu thành công.")}catch{alert("Tệp sao lưu không hợp lệ.")}};r.readAsText(f)}
 function clearHistory(){if(confirm("Xóa toàn bộ nhật ký?")){data.history=[];save()}}
 function resetAll(){if(confirm("Đặt lại toàn bộ điểm Phước, vật phẩm và lịch sử? Hãy sao lưu trước nếu cần.")){data={points:0,owned:[],history:[],lastGift:"",lastSpin:"",name:"Hành giả",profile:{name:"",hamlet:"",commune:"",province:"",country:"Việt Nam",goodDone:[],badDone:[]},profiles:[],equipped:""};save()}}
+
+function renderMeritReview(){
+ const points=Math.max(0,Math.min(MAX_MERIT_POINTS,Number(data.points)||0));
+ const done=Array.isArray(data.profile?.goodDone)?data.profile.goodDone.length:0;
+ const required=points>=10000000000?111:56;
+ const pct=Math.min(100,points/MAX_MERIT_POINTS*100);
+ const scoreEl=document.getElementById("personalMeritScore");
+ if(!scoreEl)return;
+ scoreEl.textContent=fmt(points)+" / "+fmt(MAX_MERIT_POINTS);
+ document.getElementById("personalMeritPercent").textContent=pct.toFixed(2)+"%";
+ document.getElementById("personalMeritBar").style.width=pct+"%";
+ document.getElementById("personalGoodRule").textContent=points>=10000000000
+  ?"Cấp cao từ 10 tỷ điểm: cần hoàn thành đủ 111/111 việc thiện"
+  :"Các cấp dưới 10 tỷ điểm: cần hoàn thành ít nhất 56/111 việc thiện";
+ document.getElementById("personalGoodCount").textContent=Math.min(done,required)+"/"+required;
+ document.getElementById("personalGoodBar").style.width=Math.min(100,done/required*100)+"%";
+ const eligible=points>=100 && done>=required;
+ document.getElementById("personalMeritStatus").textContent=eligible
+  ?"✅ Đủ điều kiện xét phẩm vị trong ứng dụng theo điểm Phước và số việc thiện đã ghi nhận."
+  :"🔒 Chưa đủ điều kiện xét phẩm vị: cần đạt ít nhất 100 Phước và hoàn thành "+required+" việc thiện (hiện có "+done+"/111).";
+ const profiles=[...data.profiles];
+ if(data.profile?.name&&!profiles.some(p=>p.name===data.profile.name))profiles.push({...data.profile,points});
+ const ranked=profiles.map(p=>({name:p.name||"Hồ sơ chưa đặt tên",points:Math.max(0,Number(p.points)||0)}))
+  .sort((a,b)=>b.points-a.points);
+ document.getElementById("personalMeritRanking").innerHTML=ranked.length
+  ?ranked.map((p,i)=>`<div><span>${i===0?"🥇":i===1?"🥈":i===2?"🥉":"　"} ${esc(p.name)}</span><b>${fmt(p.points)} Phước</b></div>`).join("")
+  :'<p class="muted">Chưa có hồ sơ cá nhân.</p>';
+}
+
 function renderProfileSelect(){
  const el=document.getElementById("profileSelect");if(!el)return;
  const current=data.profile?.name||"";el.innerHTML='<option value="">Hồ sơ hiện tại</option>'+data.profiles.map(p=>`<option value="${esc(p.name)}">${esc(p.name)}</option>`).join("");el.value=current;
 }
 function switchProfile(name){
- if(!name)return;const p=data.profiles.find(x=>x.name===name);if(!p)return;data.profile={...p};data.name=p.name||"Hành giả";save();
+ if(!name)return;const p=data.profiles.find(x=>x.name===name);if(!p)return;data.profile={...p};data.points=Math.max(0,Math.min(MAX_MERIT_POINTS,Number(p.points)||0));data.name=p.name||"Hành giả";save();
 }
 function newProfile(){
  const name=prompt("Nhập tên cá nhân mới:");if(!name||!name.trim())return;
  const clean=name.trim();if(data.profiles.some(p=>p.name.toLocaleLowerCase()===clean.toLocaleLowerCase()))return alert("Tên hồ sơ này đã tồn tại. Hãy chọn hồ sơ trong danh sách.");
- data.profile={name:clean,hamlet:"",commune:"",province:"",country:"Việt Nam",goodDone:[],badDone:[]};data.name=clean;save();alert("Đã tạo hồ sơ cá nhân mới.");
+ data.profile={name:clean,hamlet:"",commune:"",province:"",country:"Việt Nam",points:0,goodDone:[],badDone:[]};data.points=0;data.name=clean;save();alert("Đã tạo hồ sơ cá nhân mới.");
 }
 function renderProfileTasks(){
  if(!document.getElementById("profileGoodList"))return;
@@ -389,12 +476,12 @@ function recordProfileItem(isGood,index){
  const arr=isGood?good:bad,doneKey=isGood?"goodDone":"badDone",v=arr[index];if(!v)return;
  if(!Array.isArray(data.profile[doneKey]))data.profile[doneKey]=[];if(data.profile[doneKey].includes(index))return alert("Mục này đã được ghi nhận trong hồ sơ này.");
  const score=Number(v[2]||0),name=v[1];if(!isGood&&!confirm(`Ghi nhận lỗi: ${name}?\nSẽ trừ ${fmt(Math.abs(score))} Phước.`))return;
- data.profile[doneKey].push(index);data.points+=score;log(name,score);
+ data.profile[doneKey].push(index);const before=data.points;data.points=Math.max(0,Math.min(MAX_MERIT_POINTS,data.points+score));log(name,data.points-before);data.profile.points=data.points;
  const ix=data.profiles.findIndex(p=>p.name===data.profile.name);if(ix>=0)data.profiles[ix]={...data.profile};else if(data.profile.name)data.profiles.push({...data.profile});
  save();
 }
 function saveProfile(){
- const previous=data.profile||{};data.profile={...previous,name:document.getElementById("player").value.trim(),hamlet:document.getElementById("profileHamlet").value.trim(),commune:document.getElementById("profileCommune").value.trim(),province:document.getElementById("profileProvince").value.trim(),country:document.getElementById("profileCountry").value,goodDone:Array.isArray(previous.goodDone)?previous.goodDone:[],badDone:Array.isArray(previous.badDone)?previous.badDone:[]};
+ const previous=data.profile||{};data.profile={...previous,name:document.getElementById("player").value.trim(),hamlet:document.getElementById("profileHamlet").value.trim(),commune:document.getElementById("profileCommune").value.trim(),province:document.getElementById("profileProvince").value.trim(),country:document.getElementById("profileCountry").value,goodDone:Array.isArray(previous.goodDone)?previous.goodDone:[],badDone:Array.isArray(previous.badDone)?previous.badDone:[],points:data.points};
  data.name=data.profile.name||"Hành giả";const ix=data.profiles.findIndex(p=>p.name===data.profile.name);if(ix>=0)data.profiles[ix]={...data.profile};else if(data.profile.name)data.profiles.push({...data.profile});save();alert("Đã lưu hồ sơ cá nhân.");
 }
 
