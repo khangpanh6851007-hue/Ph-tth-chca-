@@ -1,39 +1,38 @@
-# TÍCH PHƯỚC CỰC LẠC
+# Tích Phước Cực Lạc
 
-Website tĩnh ghi nhận việc tốt, theo dõi điểm Phước trong ứng dụng, quản lý hồ sơ cá nhân, vật phẩm và các cột mốc hành trình.
+Website tĩnh ghi nhận hành trình sống lành, việc thiện, việc cần tránh và nhật ký điểm cá nhân.
 
-## Nội dung phiên bản
+## Tính năng
 
-- Giao diện **HÀNH TRÌNH SỐNG LÀNH · ULTIMATE EDITION**.
-- Tiêu đề **TÍCH PHƯỚC CỰC LẠC**.
-- Ghi nhận việc tốt và việc cần tránh.
-- Hồ sơ cá nhân và tiến trình điểm Phước.
-- Shop vật phẩm: đổi vật phẩm bằng điểm Phước cá nhân.
-- Hành trình cấp bậc từ 1.000 đến 100.000.000.000 Phước.
-- Thông báo LED về cuộc thi 150 ngày, 119 việc thiện và mức tối thiểu 56 việc.
+- Danh sách việc thiện và việc cần tránh.
+- Hồ sơ cá nhân, tiến trình và nhật ký ghi nhận.
+- Cửa hàng vật phẩm sử dụng điểm Phước theo quy tắc trong website.
+- Cơ chế điểm Phước có thể chuyển sang số âm khi mức phạt vượt quá số dư.
+- Điểm cộng từ những lần ghi nhận tiếp theo sẽ bù vào số dư âm trước.
+- Dữ liệu được lưu cục bộ trong trình duyệt bằng `localStorage`.
 
-> Lưu ý: Điểm Phước, cấp bậc và vật phẩm là cơ chế ghi nhận trong ứng dụng, không phải sự xác nhận hay đo lường công đức hoặc kết quả tôn giáo ngoài đời thực.
+## Lưu ý
 
-## Cấu trúc GitHub
+Dữ liệu điểm và vật phẩm là dữ liệu nội bộ của website. Website không thể xác minh hành vi ngoài đời thực hoặc đo lường công đức/tội nghiệp; các con số hiển thị không phải sự xác nhận hay bảo đảm kết quả tâm linh.
+
+## Triển khai GitHub Pages
+
+1. Tạo repository GitHub.
+2. Đưa `index.html` của website vào thư mục gốc repository.
+3. Đưa file `deploy.yml` vào đúng đường dẫn `.github/workflows/deploy.yml`.
+4. Push các thay đổi lên nhánh `main`.
+5. Mở **Settings → Pages** và chọn **GitHub Actions** nếu GitHub yêu cầu cấu hình nguồn triển khai.
+6. Mở tab **Actions** để theo dõi quy trình deploy.
+
+Workflow sẽ tự chạy khi có push lên nhánh `main`, hoặc có thể chạy thủ công bằng **Run workflow**.
+
+## Cấu trúc repository
 
 ```text
-/
+.
 ├── index.html
 ├── README.md
 └── .github/
     └── workflows/
         └── deploy.yml
 ```
-
-## Triển khai lên GitHub Pages
-
-1. Tạo một repository trên GitHub.
-2. Tải `index.html` lên thư mục gốc của repository.
-3. Tải `README.md` lên thư mục gốc.
-4. Tạo thư mục `.github/workflows/` và đặt `deploy.yml` vào đó.
-5. Vào **Settings → Pages** và chọn **GitHub Actions** làm nguồn triển khai.
-6. Push các tệp lên nhánh `main`. Workflow sẽ tự động triển khai website.
-
-## Dữ liệu
-
-Ứng dụng lưu dữ liệu trên trình duyệt bằng `localStorage`. Dữ liệu không tự đồng bộ giữa các thiết bị hoặc trình duyệt. Hãy sử dụng chức năng sao lưu trong ứng dụng để lưu bản dự phòng khi cần.
