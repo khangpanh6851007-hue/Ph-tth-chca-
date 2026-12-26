@@ -1,27 +1,23 @@
-# Tích Phước Cực Lạc
+# TÍCH PHƯỚC CỰC LẠC
 
-Website tĩnh tiếng Việt ghi nhận việc thiện, nhắc nhở những việc cần tránh và theo dõi điểm Phước theo từng hồ sơ cá nhân.
+Website tĩnh ghi nhận việc tốt, theo dõi điểm Phước trong ứng dụng, quản lý hồ sơ cá nhân, vật phẩm và các cột mốc hành trình.
 
-## Tính năng
+## Nội dung phiên bản
 
-- Danh sách việc thiện và việc cần tránh, ghi nhận điểm cộng/trừ.
-- Theo dõi cấp bậc và các cột mốc tu tập.
-- Quản lý hồ sơ riêng, điểm Phước và tiến độ việc thiện theo từng hồ sơ trên trình duyệt.
-- Bảng xếp hạng điểm Phước cao nhất giữa các hồ sơ được lưu trên cùng trình duyệt.
-- Theo dõi điều kiện xét phẩm vị mô phỏng theo điểm Phước và số việc thiện.
-- Điểm Phước tối đa: **100.000.000.000 (100 tỷ) cho mỗi hồ sơ**.
-- Nhật ký hoạt động, vật phẩm và sao lưu/khôi phục JSON.
-- **Vòng quay may mắn Nhân Phẩm:** tối đa 5 lượt mỗi ngày.
-  - Thưởng nền: 1–50 Phước.
-  - Cơ hội nâng thưởng 60 Phước: 50%.
-  - Cơ hội nâng thưởng 90 Phước: 20%.
-  - Cơ hội nâng thưởng 100 Phước: 5%.
-  - Các cơ hội nâng thưởng được kiểm tra độc lập; nếu trúng nhiều mức, nhận mức cao nhất.
+- Giao diện **HÀNH TRÌNH SỐNG LÀNH · ULTIMATE EDITION**.
+- Tiêu đề **TÍCH PHƯỚC CỰC LẠC**.
+- Ghi nhận việc tốt và việc cần tránh.
+- Hồ sơ cá nhân và tiến trình điểm Phước.
+- Shop vật phẩm: đổi vật phẩm bằng điểm Phước cá nhân.
+- Hành trình cấp bậc từ 1.000 đến 100.000.000.000 Phước.
+- Thông báo LED về cuộc thi 150 ngày, 119 việc thiện và mức tối thiểu 56 việc.
 
-## Cấu trúc repository
+> Lưu ý: Điểm Phước, cấp bậc và vật phẩm là cơ chế ghi nhận trong ứng dụng, không phải sự xác nhận hay đo lường công đức hoặc kết quả tôn giáo ngoài đời thực.
+
+## Cấu trúc GitHub
 
 ```text
-.
+/
 ├── index.html
 ├── README.md
 └── .github/
@@ -29,26 +25,15 @@ Website tĩnh tiếng Việt ghi nhận việc thiện, nhắc nhở những vi�
         └── deploy.yml
 ```
 
-Đặt file website đã tải tại thư mục gốc repository và đặt tên chính xác là `index.html`.
+## Triển khai lên GitHub Pages
 
-## Triển khai GitHub Pages
+1. Tạo một repository trên GitHub.
+2. Tải `index.html` lên thư mục gốc của repository.
+3. Tải `README.md` lên thư mục gốc.
+4. Tạo thư mục `.github/workflows/` và đặt `deploy.yml` vào đó.
+5. Vào **Settings → Pages** và chọn **GitHub Actions** làm nguồn triển khai.
+6. Push các tệp lên nhánh `main`. Workflow sẽ tự động triển khai website.
 
-1. Tạo repository trên GitHub.
-2. Thêm `index.html` và `README.md` vào thư mục gốc.
-3. Tạo `.github/workflows/deploy.yml` và chép nội dung từ file workflow đi kèm.
-4. Push các thay đổi lên nhánh `main`.
-5. Vào **Settings → Pages → Build and deployment**, chọn **GitHub Actions**.
-6. Theo dõi tab **Actions**. Khi workflow thành công, GitHub Pages sẽ cung cấp địa chỉ website.
+## Dữ liệu
 
-Workflow triển khai tự động khi có push lên nhánh `main`, đồng thời hỗ trợ chạy thủ công bằng `workflow_dispatch`.
-
-## Lưu trữ dữ liệu và giới hạn
-
-- Dữ liệu được lưu trong `localStorage` của trình duyệt và thiết bị hiện tại; không tự đồng bộ giữa các thiết bị.
-- Hồ sơ và bảng xếp hạng chỉ hoạt động trên dữ liệu trình duyệt hiện có, không phải hệ thống tài khoản/bảng xếp hạng trực tuyến dùng chung.
-- Bộ đếm 5 lượt quay/ngày được lưu trên trình duyệt. Việc xóa dữ liệu trình duyệt hoặc dùng thiết bị/trình duyệt khác có thể làm mất trạng thái này.
-- Hãy sao lưu JSON định kỳ trước khi đổi máy hoặc xóa dữ liệu trình duyệt.
-
-## Lưu ý
-
-Ứng dụng phục vụ mục đích giải trí và tự nhắc nhở sống tích cực. Điểm số, cấp bậc, vòng quay và phẩm vị mô phỏng không đại diện cho công đức, nghi lễ hay kết quả tôn giáo ngoài đời thực.
+Ứng dụng lưu dữ liệu trên trình duyệt bằng `localStorage`. Dữ liệu không tự đồng bộ giữa các thiết bị hoặc trình duyệt. Hãy sử dụng chức năng sao lưu trong ứng dụng để lưu bản dự phòng khi cần.
