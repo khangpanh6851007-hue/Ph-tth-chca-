@@ -1,30 +1,14 @@
-# Tích Phước Cực Lạc
+# TÍCH PHƯỚC CỰC LẠC
 
-Website tĩnh ghi nhận hành trình sống lành, việc thiện, việc cần tránh và nhật ký điểm cá nhân.
+Website tĩnh tiếng Việt **Tích Phước Cực Lạc · Ultimate Edition** dùng để tự ghi nhật ký việc thiện, việc cần tránh, theo dõi điểm mô phỏng, hồ sơ cá nhân, nhật ký và các tính năng khác được triển khai trong `index.html`.
 
-## Tính năng
+## Triển khai lên GitHub Pages
 
-- Danh sách việc thiện và việc cần tránh.
-- Hồ sơ cá nhân, tiến trình và nhật ký ghi nhận.
-- Cửa hàng vật phẩm sử dụng điểm Phước theo quy tắc trong website.
-- Cơ chế điểm Phước có thể chuyển sang số âm khi mức phạt vượt quá số dư.
-- Điểm cộng từ những lần ghi nhận tiếp theo sẽ bù vào số dư âm trước.
-- Dữ liệu được lưu cục bộ trong trình duyệt bằng `localStorage`.
-
-## Lưu ý
-
-Dữ liệu điểm và vật phẩm là dữ liệu nội bộ của website. Website không thể xác minh hành vi ngoài đời thực hoặc đo lường công đức/tội nghiệp; các con số hiển thị không phải sự xác nhận hay bảo đảm kết quả tâm linh.
-
-## Triển khai GitHub Pages
-
-1. Tạo repository GitHub.
-2. Đưa `index.html` của website vào thư mục gốc repository.
-3. Đưa file `deploy.yml` vào đúng đường dẫn `.github/workflows/deploy.yml`.
-4. Push các thay đổi lên nhánh `main`.
-5. Mở **Settings → Pages** và chọn **GitHub Actions** nếu GitHub yêu cầu cấu hình nguồn triển khai.
-6. Mở tab **Actions** để theo dõi quy trình deploy.
-
-Workflow sẽ tự chạy khi có push lên nhánh `main`, hoặc có thể chạy thủ công bằng **Run workflow**.
+1. Tạo một repository trên GitHub.
+2. Đưa `index.html` vào thư mục gốc của repository.
+3. Đưa thư mục `.github/workflows/` (chứa `deploy.yml`) và file `README.md` vào repository.
+4. Mở **Settings → Pages** và chọn **GitHub Actions** làm nguồn triển khai nếu GitHub yêu cầu.
+5. Push lên nhánh `main`. Workflow sẽ tự động build và deploy website lên GitHub Pages mỗi khi có thay đổi.
 
 ## Cấu trúc repository
 
@@ -36,3 +20,10 @@ Workflow sẽ tự chạy khi có push lên nhánh `main`, hoặc có thể ch�
     └── workflows/
         └── deploy.yml
 ```
+
+## Lưu ý
+
+- `index.html` phải nằm ở thư mục gốc để workflow triển khai đúng nội dung website.
+- Dữ liệu được lưu trong trình duyệt của thiết bị. Hãy sử dụng chức năng sao lưu của website định kỳ; dữ liệu trình duyệt không tự đồng bộ giữa các thiết bị.
+- Website là công cụ tự ghi nhật ký và mô phỏng điểm số, không xác minh hành động ngoài đời thực hoặc xác nhận kết quả tâm linh.
+- Không đưa mật khẩu, khóa bí mật hoặc thông tin cá nhân nhạy cảm vào repository công khai.
